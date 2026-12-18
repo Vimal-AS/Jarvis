@@ -442,6 +442,12 @@ system_apps:
   folder_opened:
     ta: "{folder} கோப்புறையைத் திறக்கிறேன் சார்."
     en: "Opening the {folder} folder, Sir."
+  folder_closed:
+    ta: "{folder} கோப்புறையை மூடிவிட்டேன் சார்."
+    en: "Closed the {folder} folder, Sir."
+  folder_not_open:
+    ta: "{folder} கோப்புறை இப்போது திறந்திருக்கவில்லை சார்."
+    en: "The {folder} folder is not currently open, Sir."
   files_found:
     ta: "{count} கோப்புகள் கிடைத்தன சார்: {files}"
     en: "Found {count} matching files, Sir: {files}"

@@ -158,3 +158,42 @@ def test_agent_tasks_file_and_command_confirmation(tmp_path: Path) -> None:
     assert "echo hi" in res_cmd.reply
     res_cancel = router.route("வேண்டாம்")
     assert res_cancel.control_action == "cancelled"
+
+
+def test_system_apps_open_close_folder_and_app(tmp_path: Path) -> None:
+    cfg, responses, _ = _build_ctx(tmp_path=tmp_path)
+    skills = load_skills()
+    router = Router(skills=skills, cfg=cfg, responses=responses)
+
+    sample_dir = tmp_path / "MyProjects"
+    sample_dir.mkdir()
+
+    with patch("skills.system_apps._open_path") as mock_open:
+        with patch.dict("skills.system_apps.FOLDER_MAP", {"myprojects": sample_dir}):
+            res_open = router.route("myprojects folder open pannu")
+            assert res_open.skill_name == "system_apps"
+            assert res_open.reply_lang == "ta"
+            mock_open.assert_called_once_with(sample_dir)
+
+    with patch("skills.system_apps._close_folder_window", return_value=1) as mock_close:
+        res_close = router.route("close downloads folder")
+        assert res_close.skill_name == "system_apps"
+        assert "closed" in res_close.reply.lower()
+        mock_close.assert_called_once()
+
+    with patch("skills.system_apps.subprocess.Popen") as mock_popen:
+        res_known = router.route("open spotify")
+        assert res_known.skill_name == "system_apps"
+        assert "spotify" in res_known.reply.lower()
+        mock_popen.assert_called_once()
+
+    with patch("skills.system_apps._open_dynamic_app", return_value=True) as mock_dyn_open:
+        res_app = router.route("open blender")
+        assert res_app.skill_name == "system_apps"
+        assert "blender" in res_app.reply.lower()
+        mock_dyn_open.assert_called_once_with("blender")
+
+    # Ensure YouTube route still wins over generic 'open'
+    with patch("skills.youtube_open.webbrowser.open"):
+        res_yt = router.route("open youtube")
+        assert res_yt.skill_name == "youtube_open"
