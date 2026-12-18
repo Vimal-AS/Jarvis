@@ -1,0 +1,89 @@
+# =====================================================================
+# JARVIS Tamil-First Voice Assistant Configuration
+# =====================================================================
+
+assistant:
+  name: "JARVIS"
+  user_title_ta: "சார்"
+  user_title_en: "Sir"
+
+language:
+  default: "ta"             # "ta" (Tamil primary) | "en" (English)
+  auto_detect: true         # Auto-detect Tamil / English / Tanglish per query
+
+wake_word:
+  enabled: true
+  phrase: "hey_jarvis"      # openwakeword model name ("hey_jarvis", "alexa", etc.)
+  threshold: 0.5
+  mode: "wake"              # "wake" | "ptt" | "always" | "text"
+  ptt_hotkey: "ctrl+space"
+
+stt:
+  primary: "google"         # Online: SpeechRecognition recognize_google
+  tamil_locale: "ta-IN"
+  english_locale: "en-IN"
+  offline_fallback: "faster-whisper"
+  whisper_model: "medium"   # "medium" recommended for Tamil ("small", "large-v3" also supported)
+  whisper_device: "auto"    # "auto" | "cpu" | "cuda"
+  whisper_compute: "int8"   # "int8" | "float16"
+  listen_timeout: 6
+  phrase_time_limit: 12
+  energy_threshold: 300
+  dynamic_energy: true
+
+tts:
+  primary: "edge-tts"
+  tamil_voice: "ta-IN-ValluvarNeural"     # Male: ta-IN-ValluvarNeural | Female: ta-IN-PallaviNeural
+  tamil_voice_alt: "ta-IN-PallaviNeural"
+  english_voice: "en-GB-RyanNeural"
+  rate: "+0%"
+  volume: "+0%"
+  pitch: "+0Hz"
+  allow_interrupt: true
+  interrupt_words:
+    - "நிறுத்து"
+    - "போதும்"
+    - "stop"
+    - "quiet"
+    - "shut up"
+  # Optional offline Tamil TTS (Piper binary + .onnx voice model path)
+  piper_exe: ""
+  piper_tamil_model: ""
+
+location:
+  city: "Chennai"
+  country: "India"
+  timezone: "Asia/Kolkata"
+
+llm:
+  provider: "ollama"
+  ollama_url: "http://localhost:11434"
+  model: "gemma3"           # Default: gemma3 | Alternatives: qwen2.5:7b, llama3.2
+  vision_model: "llava"     # Optional local vision model for screen description
+  temperature: 0.6
+  max_history_turns: 10
+  system_prompt: >-
+    You are JARVIS. ALWAYS reply in natural spoken Tamil (Tamil script)
+    unless the user speaks English. Keep answers to 1-3 short sentences,
+    polite and witty, call the user 'சார்'.
+
+api_keys:
+  # Optional free-tier keys (also read from .env / environment variables)
+  gemini_api_key: ""        # Free tier: https://aistudio.google.com/apikey
+  gmail_address: ""
+  gmail_app_password: ""
+
+logging:
+  file: "data/jarvis.log"
+  level: "INFO"
+  max_bytes: 2097152
+  backup_count: 3
+
+database:
+  path: "data/jarvis.db"
+
+gui:
+  host: "127.0.0.1"
+  port: 5050
+  open_browser: true
+  tray_enabled: true

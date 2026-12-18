@@ -1,0 +1,596 @@
+# =====================================================================
+# JARVIS Response Templates (Tamil Default + English Equivalents)
+# =====================================================================
+
+system:
+  startup:
+    ta: "வணக்கம் சார். ஜார்விஸ் தயாராக உள்ளது. எப்படி உதவலாம்?"
+    en: "Hello Sir. JARVIS is online and ready. How may I help you?"
+  listening:
+    ta: "சொல்லுங்கள் சார், கேட்கிறேன்."
+    en: "Yes Sir, I am listening."
+  stopped:
+    ta: "சரி சார், நிறுத்திவிட்டேன்."
+    en: "Understood Sir, stopped."
+  switched_to_tamil:
+    ta: "சரி சார், இனி தமிழில் பேசுகிறேன்."
+    en: "சரி சார், இனி தமிழில் பேசுகிறேன்."
+  switched_to_english:
+    ta: "Alright Sir, switching to English."
+    en: "Alright Sir, switching to English."
+  not_understood:
+    ta: "மன்னிக்கவும் சார், நீங்கள் சொன்னது தெளிவாகப் புரியவில்லை. மீண்டும் சொல்லுங்கள்."
+    en: "Sorry Sir, I could not catch that clearly. Please say it again."
+  offline_stt_notice:
+    ta: "இணையம் இல்லை சார், ஆஃப்லைன் குரல் அறிதல் பயன்படுத்துகிறேன்."
+    en: "You appear offline Sir. Using offline speech recognition."
+  offline_tamil_tts_unavailable:
+    ta: "ஆஃப்லைன் தமிழ் குரல் இல்லை சார். திரையில் பதிலைப் படிக்கலாம்."
+    en: "Offline Tamil voice is unavailable. Please read the response on screen."
+  error_generic:
+    ta: "மன்னிக்கவும் சார், சிறிய தொழில்நுட்பச் சிக்கல் ஏற்பட்டது."
+    en: "Apologies Sir, I ran into a minor technical issue."
+  unknown_command:
+    ta: "மன்னிக்கவும் சார், அந்தக் கட்டளையை என்னால் இப்போது செய்ய முடியவில்லை."
+    en: "Sorry Sir, I cannot handle that request yet."
+  goodbye:
+    ta: "வருகிறேன் சார். எப்போது வேண்டுமானாலும் கூப்பிடுங்கள்."
+    en: "Goodbye Sir. Call me anytime you need."
+  confirm_prompt:
+    ta: "{action} — இதைச் செய்யலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "{action} — Shall I proceed, Sir? Say 'yes' or 'no'."
+  cancelled:
+    ta: "சரி சார், ரத்து செய்துவிட்டேன்."
+    en: "Alright Sir, cancelled."
+
+time:
+  now:
+    ta: "இப்போது மணி {time_ta} சார்."
+    en: "The current time is {time_en}, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், நேரத்தைப் பார்க்க முடியவில்லை."
+    en: "Sorry Sir, I could not retrieve the current time."
+
+date:
+  today:
+    ta: "இன்று {date_ta}, {weekday_ta} கிழமை சார்."
+    en: "Today is {weekday_en}, {date_en}, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், இன்றைய தேதியைப் பார்க்க முடியவில்லை."
+    en: "Sorry Sir, I could not retrieve today's date."
+
+weather:
+  current:
+    ta: "{city} நகரில் இப்போது வானிலை {condition_ta}. வெப்பநிலை {temp_ta} டிகிரி செல்சியஸ், காற்றின் வேகம் மணிக்கு {wind_ta} கிலோமீட்டர் சார்."
+    en: "In {city}, it is currently {condition_en} with a temperature of {temp} degrees Celsius and wind at {wind} kilometers per hour, Sir."
+  city_not_found:
+    ta: "{city} நகரத்தின் வானிலை தகவலைக் கண்டுபிடிக்க முடியவில்லை சார்."
+    en: "I could not find weather information for {city}, Sir."
+  offline:
+    ta: "இணைய இணைப்பு இல்லாததால் வானிலை தகவலைப் பெற முடியவில்லை சார்."
+    en: "I cannot fetch weather data without an internet connection, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், வானிலை தகவலைப் பெற முடியவில்லை."
+    en: "Sorry Sir, I could not retrieve the weather right now."
+
+youtube_open:
+  opening_home:
+    ta: "யூடியூப் திறக்கிறேன் சார்."
+    en: "Opening YouTube now, Sir."
+  opening_search:
+    ta: "யூடியூபில் '{query}' தேடித் திறக்கிறேன் சார்."
+    en: "Searching YouTube for '{query}', Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், யூடியூப் திறக்க முடியவில்லை."
+    en: "Sorry Sir, I could not open YouTube."
+
+web_search:
+  missing_query:
+    ta: "எதைத் தேட வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me what you would like me to search for, Sir."
+  result:
+    ta: "'{query}' குறித்த தேடல் முடிவு இது சார்: {summary}"
+    en: "Here is what I found for '{query}', Sir: {summary}"
+  no_results:
+    ta: "'{query}' குறித்து எந்தத் தகவலும் கிடைக்கவில்லை சார்."
+    en: "I could not find any results for '{query}', Sir."
+  offline:
+    ta: "இணையம் இல்லாததால் தேட முடியவில்லை சார்."
+    en: "I cannot perform a web search while offline, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், இணையத் தேடலில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, there was an error performing the web search."
+
+brain:
+  ollama_unavailable:
+    ta: "மன்னிக்கவும் சார், உள்ளூர் ஓலாமா சேவை ({model}) இயங்கவில்லை. தயவுசெய்து Ollama-வைத் தொடங்கவும்."
+    en: "Sorry Sir, the local Ollama service ({model}) is not running. Please start Ollama first."
+
+memory:
+  saved:
+    ta: "சரி சார், '{fact}' என்பதை நினைவில் வைத்துக்கொண்டேன்."
+    en: "Got it Sir, I will remember that: '{fact}'."
+  empty_fact:
+    ta: "எதை நினைவில் வைத்துக்கொள்ள வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me what you would like me to remember, Sir."
+  recalled:
+    ta: "நினைவில் உள்ளது சார்: {facts}"
+    en: "Here is what I remember, Sir: {facts}"
+  not_found:
+    ta: "மன்னிக்கவும் சார், அது குறித்து என் நினைவில் எதுவும் இல்லை."
+    en: "Sorry Sir, I do not have anything stored about that."
+  name_saved:
+    ta: "மகிழ்ச்சி சார், உங்கள் பெயர் {name} என்பதை நினைவில் வைத்துக்கொண்டேன்."
+    en: "Pleased to remember your name is {name}, Sir."
+  name_recalled:
+    ta: "உங்கள் பெயர் {name} சார்."
+    en: "Your name is {name}, Sir."
+  name_unknown:
+    ta: "உங்கள் பெயரை இன்னும் என்னிடம் சொல்லவில்லை சார்."
+    en: "You have not told me your name yet, Sir."
+  forgotten:
+    ta: "சரி சார், அது தொடர்பான நினைவுகளை அழித்துவிட்டேன்."
+    en: "Alright Sir, I have forgotten those details."
+  error:
+    ta: "மன்னிக்கவும் சார், நினைவகத்தை அணுகுவதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I ran into an issue accessing memory."
+
+news:
+  headlines:
+    ta: "இன்றைய முக்கியச் செய்திகள் சார்: {headlines}."
+    en: "Here are the latest headlines, Sir: {headlines}."
+  unavailable:
+    ta: "இப்போது செய்திகளைப் பெற முடியவில்லை சார்."
+    en: "I could not fetch news headlines right now, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், செய்திகளைப் பெறுவதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, there was an error fetching the news."
+
+wiki:
+  missing_topic:
+    ta: "எந்தத் தலைப்பைப் பற்றி விக்கிபீடியாவில் தேட வேண்டும் சார்?"
+    en: "Which topic should I look up on Wikipedia, Sir?"
+  result:
+    ta: "{topic} பற்றி விக்கிபீடியா கூறுவது: {summary}"
+    en: "According to Wikipedia on {topic}: {summary}"
+  not_found:
+    ta: "'{topic}' குறித்து விக்கிபீடியாவில் தகவல் கிடைக்கவில்லை சார்."
+    en: "I could not find a Wikipedia entry for '{topic}', Sir."
+  offline:
+    ta: "இணையம் இல்லாததால் விக்கிபீடியாவை அணுக முடியவில்லை சார்."
+    en: "Wikipedia is unreachable while offline, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், விக்கிபீடியா தேடலில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not query Wikipedia."
+
+dictionary:
+  missing_word:
+    ta: "எந்த வார்த்தையின் அர்த்தத்தைப் பார்க்க வேண்டும் சார்?"
+    en: "Which word would you like me to define, Sir?"
+  meaning:
+    ta: "'{word}' என்பதன் பொருள்: {meaning}"
+    en: "The meaning of '{word}' is: {meaning}"
+  not_found:
+    ta: "'{word}' என்ற வார்த்தைக்கு அகராதியில் பொருள் கிடைக்கவில்லை சார்."
+    en: "I could not find a dictionary definition for '{word}', Sir."
+  offline:
+    ta: "இணையம் இல்லாததால் அகராதியை அணுக முடியவில்லை சார்."
+    en: "Dictionary lookup requires an internet connection, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், அகராதி தேடலில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not look up that definition."
+
+converter:
+  currency:
+    ta: "{amount_ta} {src} என்பது இப்போது {result_ta} {dst} ஆகும் சார்."
+    en: "{amount} {src} is currently {result} {dst}, Sir."
+  unit:
+    ta: "{amount_ta} {src} என்பது {result_ta} {dst_ta} ஆகும் சார்."
+    en: "{amount} {src} equals {result} {dst}, Sir."
+  unsupported:
+    ta: "அந்த அளவு மாற்றத்தை என்னால் இப்போது செய்ய முடியவில்லை சார்."
+    en: "That unit conversion is not supported yet, Sir."
+  usage:
+    ta: "எதிலிருந்து எதற்கு மாற்ற வேண்டும் என்று சொல்லுங்கள் சார். உதாரணமாக: 100 டாலர் முதல் ரூபாய்."
+    en: "Please specify both source and target units, e.g., convert 100 USD to INR."
+  offline:
+    ta: "நாணய மாற்று மதிப்பைப் பெற இணைய இணைப்பு தேவை சார்."
+    en: "Live currency conversion requires an internet connection, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், மதிப்பு மாற்றத்தில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not complete that conversion."
+
+calculator:
+  result:
+    ta: "விடை {result_ta} சார்."
+    en: "The result is {result}, Sir."
+  zero_div:
+    ta: "பூஜ்ஜியத்தால் வகுக்க முடியாது சார்."
+    en: "Cannot divide by zero, Sir."
+  invalid:
+    ta: "கணக்கீட்டைத் தெளிவாகச் சொல்லுங்கள் சார். உதாரணமாக: 25 கூட்டல் 17."
+    en: "Please give me a valid math expression, Sir."
+
+translator:
+  missing_text:
+    ta: "எதை மொழிபெயர்க்க வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me what text to translate, Sir."
+  result:
+    ta: "{target_ta} மொழியில்: {translated}"
+    en: "In {target_en}: {translated}"
+  offline:
+    ta: "மொழிபெயர்ப்புக்கு இணைய இணைப்பு தேவை சார்."
+    en: "Translation requires an internet connection, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், மொழிபெயர்ப்பில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not translate that text."
+
+cricket:
+  scores:
+    ta: "தற்போதைய கிரிக்கெட் ஸ்கோர் நிலவரம் சார்: {scores}"
+    en: "Current cricket scores, Sir: {scores}"
+  no_matches:
+    ta: "இப்போது நேரலை கிரிக்கெட் போட்டித் தகவல் எதுவும் கிடைக்கவில்லை சார்."
+    en: "No live cricket score updates are available right now, Sir."
+  offline:
+    ta: "கிரிக்கெட் ஸ்கோரைப் பெற இணைய இணைப்பு தேவை சார்."
+    en: "Cricket scores require an internet connection, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், கிரிக்கெட் ஸ்கோரைப் பெற முடியவில்லை."
+    en: "Sorry Sir, I could not fetch cricket scores."
+
+network:
+  speed_result:
+    ta: "உங்கள் இணைய வேகம்: பதிவிறக்கம் {download_ta} மெகாபிட், பதிவேற்றம் {upload_ta} மெகாபிட், பிங் {ping_ta} மில்லிவினாடி சார்."
+    en: "Your internet speed is {download} Mbps download, {upload} Mbps upload, with {ping} ms ping, Sir."
+  ip_result:
+    ta: "உங்கள் ஐபி முகவரி {ip}, இருப்பிடம் {city}, {country} சார்."
+    en: "Your public IP is {ip}, located in {city}, {country}, Sir."
+  offline:
+    ta: "இணைய இணைப்பு இல்லை சார்."
+    en: "No internet connection detected, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், இணையத் தகவலைப் பெற முடியவில்லை."
+    en: "Sorry Sir, I could not retrieve network information."
+
+web_browser:
+  opened:
+    ta: "{url} இணையதளத்தைத் திறக்கிறேன் சார்."
+    en: "Opening {url} now, Sir."
+  summary:
+    ta: "இணையப் பக்கத்தின் சுருக்கம் சார்: {summary}"
+    en: "Here is the webpage summary, Sir: {summary}"
+  missing_site:
+    ta: "எந்த இணையதளத்தைத் திறக்க வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me which website to open, Sir."
+  missing_url:
+    ta: "சுருக்க வேண்டிய இணைய முகவரியைக் குறிப்பிடுங்கள் சார்."
+    en: "Please include the webpage URL to summarize, Sir."
+  empty_page:
+    ta: "அந்தப் பக்கத்தில் படிக்கக்கூடிய உரை எதுவும் இல்லை சார்."
+    en: "I could not extract readable text from that page, Sir."
+  offline:
+    ta: "இணைய இணைப்பு இல்லாததால் பக்கத்தைப் படிக்க முடியவில்லை சார்."
+    en: "Cannot fetch that webpage while offline, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், இணையப் பக்கத்தைத் திறக்க முடியவில்லை."
+    en: "Sorry Sir, I could not open or read that webpage."
+
+youtube_media:
+  playing:
+    ta: "யூடியூபில் '{query}' வீடியோவைப் போடுகிறேன் சார்."
+    en: "Playing '{query}' on YouTube, Sir."
+  missing_query:
+    ta: "யூடியூபில் எந்தப் பாடல் அல்லது வீடியோ போட வேண்டும் சார்?"
+    en: "Which video or song would you like me to play on YouTube, Sir?"
+  error:
+    ta: "மன்னிக்கவும் சார், யூடியூப் வீடியோவை இயக்க முடியவில்லை."
+    en: "Sorry Sir, I could not play that YouTube video."
+
+notes:
+  saved:
+    ta: "குறிப்பு சேமிக்கப்பட்டது சார்: '{note}'."
+    en: "Note saved, Sir: '{note}'."
+  missing_text:
+    ta: "எதைக் குறிப்பாகச் சேமிக்க வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me what to write in the note, Sir."
+  list:
+    ta: "உங்கள் கடைசி {count} குறிப்புகள் சார்: {items}"
+    en: "Here are your latest {count} notes, Sir: {items}"
+  empty:
+    ta: "இப்போது எந்தக் குறிப்பும் சேமிக்கப்படவில்லை சார்."
+    en: "You do not have any saved notes yet, Sir."
+
+todos:
+  added:
+    ta: "செய்ய வேண்டிய பட்டியலில் '{task}' சேர்க்கப்பட்டது சார்."
+    en: "Added '{task}' to your to-do list, Sir."
+  missing_task:
+    ta: "பட்டியலில் எந்த வேலையைச் சேர்க்க வேண்டும் சார்?"
+    en: "Please tell me what task to add, Sir."
+  list:
+    ta: "செய்ய வேண்டிய வேலைகள் சார்: {items}"
+    en: "Here are your pending tasks, Sir: {items}"
+  empty:
+    ta: "உங்கள் செய்ய வேண்டிய பட்டியல் காலியாக உள்ளது சார்."
+    en: "Your to-do list is empty, Sir."
+  completed:
+    ta: "அந்த வேலை முடிந்ததாகக் குறிக்கப்பட்டது சார்."
+    en: "Marked that task as completed, Sir."
+  not_found:
+    ta: "பட்டியலில் அந்த வேலை கிடைக்கவில்லை சார்."
+    en: "I could not find a matching pending task, Sir."
+
+timers:
+  timer_set:
+    ta: "சரி சார், {seconds_ta} வினாடிகளுக்கு டைமர் அமைத்துவிட்டேன்."
+    en: "Timer set for {duration}, Sir."
+  alarm_set:
+    ta: "சரி சார், {time} மணிக்கு அலாரம் அமைத்துவிட்டேன்."
+    en: "Alarm set for {time}, Sir."
+  recurring_set:
+    ta: "சரி சார், ஒவ்வொரு {duration} இடைவெளியிலும் '{label}' நினைவூட்டல் அமைத்துவிட்டேன்."
+    en: "Recurring reminder set every {duration} for '{label}', Sir."
+  cleared:
+    ta: "அனைத்து டைமர்கள் மற்றும் அலாரங்களை நிறுத்திவிட்டேன் சார்."
+    en: "Cleared all active timers and alarms, Sir."
+  missing_duration:
+    ta: "எத்தனை நிமிடம் அல்லது வினாடி டைமர் வைக்க வேண்டும் சார்?"
+    en: "Please specify the duration for the timer or alarm, Sir."
+  alert:
+    ta: "கவனியுங்கள் சார்! {label} நேரம் முடிந்துவிட்டது."
+    en: "Attention Sir! Your {label} alert is going off."
+  error:
+    ta: "மன்னிக்கவும் சார், டைமர் அமைப்பதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not set that timer or alarm."
+
+events:
+  added:
+    ta: "'{title}' என்ற நிகழ்வு பட்டியலில் சேர்க்கப்பட்டது சார்."
+    en: "Added event '{title}' to your schedule, Sir."
+  list:
+    ta: "உங்கள் நிகழ்வுகள் சார்: {items}"
+    en: "Here are your scheduled events, Sir: {items}"
+  empty:
+    ta: "எந்த நிகழ்வுகளும் பதிவு செய்யப்படவில்லை சார்."
+    en: "You have no scheduled events, Sir."
+  cleared:
+    ta: "அனைத்து நிகழ்வுகளையும் அழித்துவிட்டேன் சார்."
+    en: "Cleared all scheduled events, Sir."
+  missing_title:
+    ta: "எந்த நிகழ்வைச் சேர்க்க வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me the event name to add, Sir."
+
+clipboard:
+  read:
+    ta: "கிளிப்போர்டில் உள்ள உரை: {text}"
+    en: "Your clipboard contains: {text}"
+  copied:
+    ta: "'{text}' என்பது கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது சார்."
+    en: "Copied '{text}' to the clipboard, Sir."
+  empty:
+    ta: "கிளிப்போர்டு காலியாக உள்ளது சார்."
+    en: "Your clipboard is currently empty, Sir."
+  missing_text:
+    ta: "கிளிப்போர்டில் நகலெடுக்க வேண்டிய உரையைச் சொல்லுங்கள் சார்."
+    en: "Please tell me what text to copy, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், கிளிப்போர்டை அணுக முடியவில்லை."
+    en: "Sorry Sir, I could not access the clipboard."
+
+utilities:
+  password_created:
+    ta: "{length} எழுத்துகள் கொண்ட பாதுகாப்பான கடவுச்சொல் உருவாக்கி கிளிப்போர்டில் நகலெடுத்துவிட்டேன் சார்."
+    en: "Generated a strong {length}-character password and copied it to your clipboard, Sir."
+  qr_created:
+    ta: "கியூஆர் கோடு படம் {path} இடத்தில் சேமிக்கப்பட்டது சார்."
+    en: "QR code image saved to {path}, Sir."
+  qr_missing:
+    ta: "கியூஆர் கோடு உருவாக்க வேண்டிய உரை அல்லது இணைப்பைச் சொல்லுங்கள் சார்."
+    en: "Please provide text or a URL for the QR code, Sir."
+
+whatsapp:
+  confirm:
+    ta: "{phone} எண்ணுக்கு '{message}' என்ற வாட்ஸ்அப் செய்தியை அனுப்பலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Shall I send the WhatsApp message '{message}' to {phone}, Sir? Say 'yes' or 'no'."
+  sent:
+    ta: "{phone} எண்ணுக்கு வாட்ஸ்அப் செய்தி அனுப்பப்பட்டது சார்."
+    en: "WhatsApp message sent to {phone}, Sir."
+  missing_phone:
+    ta: "வாட்ஸ்அப் அனுப்ப வேண்டிய தொலைபேசி எண்ணைச் சொல்லுங்கள் சார்."
+    en: "Please include the recipient's phone number, Sir."
+  missing_message:
+    ta: "வாட்ஸ்அப்பில் என்ன செய்தி அனுப்ப வேண்டும் சார்?"
+    en: "Please tell me the message text to send, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், வாட்ஸ்அப் செய்தி அனுப்புவதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not send the WhatsApp message."
+
+email:
+  not_configured:
+    ta: "மின்னஞ்சல் அனுப்ப config.yaml அல்லது .env கோப்பில் Gmail முகவரியும் App Password-ம் அமைக்கப்படவில்லை சார்."
+    en: "Gmail address and app password are not configured in config.yaml or .env yet, Sir."
+  confirm:
+    ta: "{recipient} முகவரிக்கு '{subject}' தலைப்பில் '{body}' என்ற மின்னஞ்சலை அனுப்பலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Shall I send an email to {recipient} with subject '{subject}' and message '{body}', Sir? Say 'yes' or 'no'."
+  sent:
+    ta: "{recipient} முகவரிக்கு மின்னஞ்சல் அனுப்பப்பட்டுவிட்டது சார்."
+    en: "Email sent to {recipient}, Sir."
+  missing_recipient:
+    ta: "பெறுநரின் மின்னஞ்சல் முகவரியைச் சொல்லுங்கள் சார்."
+    en: "Please specify the recipient's email address, Sir."
+  missing_body:
+    ta: "மின்னஞ்சலில் என்ன செய்தி அனுப்ப வேண்டும் சார்?"
+    en: "Please tell me the email message body, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், மின்னஞ்சல் அனுப்புவதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not send that email."
+
+system_apps:
+  app_opened:
+    ta: "{app} செயலியைத் திறக்கிறேன் சார்."
+    en: "Opening {app} now, Sir."
+  app_closed:
+    ta: "{app} செயலியை மூடிவிட்டேன் சார்."
+    en: "Closed {app}, Sir."
+  app_not_running:
+    ta: "{app} செயலி இப்போது இயங்கவில்லை சார்."
+    en: "{app} is not currently running, Sir."
+  app_unknown:
+    ta: "அந்தச் செயலியை அடையாளம் காண முடியவில்லை சார்."
+    en: "I could not identify that application, Sir."
+  folder_opened:
+    ta: "{folder} கோப்புறையைத் திறக்கிறேன் சார்."
+    en: "Opening the {folder} folder, Sir."
+  files_found:
+    ta: "{count} கோப்புகள் கிடைத்தன சார்: {files}"
+    en: "Found {count} matching files, Sir: {files}"
+  file_not_found:
+    ta: "'{name}' என்ற கோப்பு கிடைக்கவில்லை சார்."
+    en: "No files matching '{name}' were found, Sir."
+  missing_file:
+    ta: "எந்தக் கோப்பைத் தேட வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me the file name to search for, Sir."
+  confirm_bin:
+    ta: "குப்பைத் தொட்டியில் உள்ள அனைத்து கோப்புகளையும் நிரந்தரமாக அழிக்கலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Are you sure you want to permanently empty the Recycle Bin, Sir? Say 'yes' or 'no'."
+  bin_emptied:
+    ta: "குப்பைத் தொட்டி காலி செய்யப்பட்டுவிட்டது சார்."
+    en: "The Recycle Bin has been emptied, Sir."
+
+hardware:
+  volume_set:
+    ta: "ஒலி அளவு {level} சதவீதமாக அமைக்கப்பட்டது சார்."
+    en: "Volume set to {level} percent, Sir."
+  muted:
+    ta: "ஒலி மியூட் செய்யப்பட்டது சார்."
+    en: "Audio muted, Sir."
+  unmuted:
+    ta: "ஒலி மீண்டும் இயக்கப்பட்டது சார்."
+    en: "Audio unmuted, Sir."
+  brightness_set:
+    ta: "திரை வெளிச்சம் {level} சதவீதமாக அமைக்கப்பட்டது சார்."
+    en: "Screen brightness set to {level} percent, Sir."
+  screenshot_saved:
+    ta: "ஸ்கிரீன்ஷாட் {path} இடத்தில் சேமிக்கப்பட்டது சார்."
+    en: "Screenshot saved to {path}, Sir."
+  photo_saved:
+    ta: "கேமரா புகைப்படம் {path} இடத்தில் சேமிக்கப்பட்டது சார்."
+    en: "Webcam photo saved to {path}, Sir."
+  camera_unavailable:
+    ta: "கேமராவை அணுக முடியவில்லை சார்."
+    en: "The webcam is unavailable, Sir."
+  battery:
+    ta: "பேட்டரி {percent} சதவீதம் உள்ளது, இப்போது {status} சார்."
+    en: "Battery is at {percent} percent and currently {status}, Sir."
+  no_battery:
+    ta: "இந்தக் கணினியில் பேட்டரி தகவல் கிடைக்கவில்லை சார்."
+    en: "No battery sensor detected on this system, Sir."
+  stats:
+    ta: "சிபியு பயன்பாடு {cpu} சதவீதம், ரேம் {ram} சதவீதம், டிஸ்க் {disk} சதவீதம் சார்."
+    en: "CPU usage is {cpu} percent, RAM is {ram} percent, and disk usage is {disk} percent, Sir."
+  wifi_connected:
+    ta: "வைஃபை '{ssid}' நெட்வொர்க்குடன் இணைக்கப்பட்டுள்ளது சார்."
+    en: "Wi-Fi is connected to '{ssid}', Sir."
+  wifi_disconnected:
+    ta: "வைஃபை இணைக்கப்படவில்லை சார்."
+    en: "Wi-Fi is currently disconnected, Sir."
+  bluetooth_status:
+    ta: "ப்ளூடூத் {state} சார்."
+    en: "Bluetooth is {state}, Sir."
+
+power:
+  locked:
+    ta: "திரையைப் பூட்டிவிட்டேன் சார்."
+    en: "Screen locked, Sir."
+  confirm_sleep:
+    ta: "கணினியை ஸ்லீப் நிலையில் வைக்கலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Put the computer to sleep, Sir? Say 'yes' or 'no'."
+  sleeping:
+    ta: "கணினி ஸ்லீப் நிலைக்குச் செல்கிறது சார்."
+    en: "Putting the computer to sleep, Sir."
+  confirm_shutdown:
+    ta: "கணினியை முழுவதுமாக ஷட்டவுன் செய்யலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Are you sure you want to shut down the computer, Sir? Say 'yes' or 'no'."
+  shutting_down:
+    ta: "கணினி ஐந்து வினாடிகளில் ஷட்டவுன் ஆகும் சார்."
+    en: "Shutting down the computer in five seconds, Sir."
+  confirm_restart:
+    ta: "கணினியை ரீஸ்டார்ட் செய்யலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Are you sure you want to restart the computer, Sir? Say 'yes' or 'no'."
+  restarting:
+    ta: "கணினி ஐந்து வினாடிகளில் ரீஸ்டார்ட் ஆகும் சார்."
+    en: "Restarting the computer in five seconds, Sir."
+
+dictation:
+  started:
+    ta: "டிக்டேஷன் மோட் தொடங்கியது சார். நீங்கள் பேசுவதைத் தட்டச்சு செய்கிறேன். நிறுத்த 'நிறுத்து' என்று சொல்லுங்கள்."
+    en: "Dictation mode started, Sir. Speak to type, and say 'stop dictation' when finished."
+  stopped:
+    ta: "டிக்டேஷன் மோட் முடிந்தது சார்."
+    en: "Dictation mode stopped, Sir."
+  typed:
+    ta: "'{text}' தட்டச்சு செய்யப்பட்டது சார்."
+    en: "Typed '{text}', Sir."
+  missing_text:
+    ta: "எதைத் தட்டச்சு செய்ய வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me what text to type, Sir."
+  no_listener:
+    ta: "டிக்டேஷன் மோடுக்கு மைக்ரோஃபோன் தேவை சார்."
+    en: "Dictation mode requires an active microphone listener, Sir."
+
+media:
+  playing:
+    ta: "'{track}' பாடலை இசைக்கிறேன் சார்."
+    en: "Playing '{track}', Sir."
+  paused:
+    ta: "இசை இடைநிறுத்தப்பட்டது சார்."
+    en: "Music paused, Sir."
+  resumed:
+    ta: "இசை மீண்டும் தொடர்கிறது சார்."
+    en: "Music resumed, Sir."
+  stopped:
+    ta: "இசை நிறுத்தப்பட்டது சார்."
+    en: "Music stopped, Sir."
+  no_tracks:
+    ta: "உங்கள் Music கோப்புறையில் பாடல்கள் எதுவும் கிடைக்கவில்லை சார்."
+    en: "No audio tracks were found in your Music folder, Sir."
+  nothing_to_read:
+    ta: "படிக்க வேண்டிய உரை எதுவும் இல்லை சார்."
+    en: "There is no text provided or on the clipboard to read aloud, Sir."
+
+vision:
+  ocr_result:
+    ta: "திரையில் உள்ள எழுத்துகள் சார்: {text}"
+    en: "Text detected on screen, Sir: {text}"
+  no_text:
+    ta: "திரையில் படிக்கக்கூடிய எழுத்துகள் எதுவும் தென்படவில்லை சார்."
+    en: "No readable text was detected, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், காட்சிப் பகுப்பாய்வில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, vision analysis encountered an error."
+
+fun:
+  status_report:
+    ta: "அனைத்து அமைப்புகளும் இயல்பாக இயங்குகின்றன சார். சிபியு {cpu} சதவீதம், ரேம் {ram} சதவீதம். ஆர்க் ரியாக்டர் தயார் நிலையில் உள்ளது!"
+    en: "All systems nominal, Sir. CPU at {cpu} percent, RAM at {ram} percent. Arc reactor online and ready!"
+  diagnostics:
+    ta: "முழுப் பரிசோதனை முடிந்தது சார்: குரல் அறிதல், தமிழ் உச்சரிப்பு, நினைவகம் மற்றும் திறன் செருகிகள் அனைத்தும் நூறு சதவீதம் தயாராக உள்ளன!"
+    en: "Full diagnostics complete, Sir: speech recognition, Tamil synthesis, memory core, and all skill plugins are operating at peak efficiency!"
+  party_mode:
+    ta: "பார்ட்டி மோட் இயக்கப்பட்டது சார்! இசையையும் விளக்குகளையும் ரசிக்கத் தயாராகுங்கள்!"
+    en: "Party mode activated, Sir! Initiating house party protocol!"
+  coin:
+    ta: "நாணயம் சுண்டப்பட்டது சார் — விடை {side}!"
+    en: "Coin flipped, Sir — it landed on {side}!"
+  dice:
+    ta: "பகடை உருட்டப்பட்டது சார் — எண் {value}!"
+    en: "Dice rolled, Sir — you got {value}!"
+
+reasoning:
+  missing_code:
+    ta: "விளக்க வேண்டிய கோடை கிளிப்போர்டில் நகலெடுத்துச் சொல்லுங்கள் சார்."
+    en: "Please copy the code to your clipboard or include it in your request, Sir."
+  missing_email_topic:
+    ta: "எந்தத் தலைப்பில் மின்னஞ்சல் வரைவு எழுத வேண்டும் சார்?"
+    en: "Please tell me the topic for the email draft, Sir."

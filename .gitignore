@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Secrets & Environment
+.env
+
+# Runtime Data & Logs
+data/jarvis.db
+data/jarvis.log*
+data/notes/*
+!data/notes/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,56 @@
+# Core Configuration & Logging
+PyYAML==6.0.2
+python-dotenv==1.0.1
+
+# Speech-to-Text (Primary Google + Offline faster-whisper + Wake Word)
+SpeechRecognition==3.14.1
+PyAudio==0.2.14
+sounddevice==0.5.1
+numpy==1.26.4
+faster-whisper==1.1.1
+openwakeword==0.6.0
+onnxruntime==1.20.1
+
+# Text-to-Speech (Primary edge-tts + gTTS secondary + pygame playback + Offline pyttsx3)
+edge-tts==7.4.2
+gTTS==2.5.4
+pygame==2.6.1
+pyttsx3==2.98
+
+# Hotkeys & Input
+pynput==1.7.7
+
+# Web, Info & Translation Skills
+requests==2.32.3
+duckduckgo-search==8.1.1
+feedparser==6.0.11
+beautifulsoup4==4.12.3
+deep-translator==1.11.4
+speedtest-cli==2.1.3
+yt-dlp==2025.2.19
+pywhatkit==5.4
+
+# Productivity & Utilities
+APScheduler==3.11.0
+pyperclip==1.9.0
+qrcode==8.0
+Pillow==11.1.0
+
+# System Control & Automation
+psutil==6.1.1
+pycaw==20240210
+screen-brightness-control==0.24.2
+pyautogui==0.9.54
+
+# Vision (Free/Local OCR & Camera)
+opencv-python==4.10.0.84
+easyocr==1.7.2
+
+# HUD GUI & System Tray
+Flask==3.1.3
+Flask-SocketIO==5.5.1
+simple-websocket==1.1.0
+pystray==0.19.5
+
+# Testing
+pytest==8.3.5
