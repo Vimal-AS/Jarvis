@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ assistant_name }} — Stark Tamil HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="hud-bg"></div>
+
+  <header class="hud-header">
+    <div class="brand">
+      <span class="pulse-dot" id="connDot"></span>
+      <span class="brand-title">{{ assistant_name }}</span>
+      <span class="brand-sub">TAMIL-FIRST AI INTERFACE // {{ city | upper }}</span>
+    </div>
+    <div class="header-controls">
+      <button id="langBtn" class="hud-btn" title="Switch Language">தமிழ் / EN</button>
+      <button id="muteBtn" class="hud-btn" title="Mute / Unmute Mic">🎙️ MIC ON</button>
+      <button id="stopBtn" class="hud-btn danger" title="Interrupt Speech">⏹ நிறுத்து / STOP</button>
+    </div>
+  </header>
+
+  <main class="hud-grid">
+    <!-- Left Column: System Stats -->
+    <section class="panel stats-panel">
+      <h2 class="panel-title">SYSTEM TELEMETRY</h2>
+      <div class="stat-card">
+        <div class="stat-row"><span>CPU LOAD</span><span id="cpuVal">--%</span></div>
+        <div class="bar"><div class="bar-fill" id="cpuBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-row"><span>MEMORY (RAM)</span><span id="ramVal">--%</span></div>
+        <div class="bar"><div class="bar-fill" id="ramBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-row"><span>DISK STORAGE</span><span id="diskVal">--%</span></div>
+        <div class="bar"><div class="bar-fill" id="diskBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-row"><span>POWER / BATTERY</span><span id="batVal">--</span></div>
+        <div class="bar"><div class="bar-fill" id="batBar"></div></div>
+      </div>
+
+      <div class="quick-chips">
+        <div class="chips-label">QUICK COMMANDS</div>
+        <button class="chip" data-cmd="மணி என்ன">மணி என்ன</button>
+        <button class="chip" data-cmd="வானிலை எப்படி">வானிலை எப்படி</button>
+        <button class="chip" data-cmd="காலை வணக்கம்">காலை வணக்கம்</button>
+        <button class="chip" data-cmd="status report">status report</button>
+      </div>
+    </section>
+
+    <!-- Center Column: Arc Reactor & Live Waveform -->
+    <section class="reactor-stage">
+      <div class="reactor-wrapper state-idle" id="reactorWrapper">
+        <svg class="arc-reactor" viewBox="0 0 260 260" aria-label="Arc Reactor">
+          <defs>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#00f0ff" />
+              <stop offset="75%" stop-color="#0066ff" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#001a33" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="130" cy="130" r="118" class="ring outer-ring" />
+          <circle cx="130" cy="130" r="98" class="ring dashed-ring" />
+          <circle cx="130" cy="130" r="76" class="ring mid-ring" />
+          <circle cx="130" cy="130" r="52" class="ring inner-ring" />
+          <circle cx="130" cy="130" r="44" fill="url(#coreGlow)" class="core-orb" />
+          <polygon points="130,96 159,146 101,146" class="core-triangle" />
+        </svg>
+      </div>
+
+      <div class="status-badge" id="statusBadge">IDLE — READY சார்</div>
+      <canvas id="waveCanvas" width="460" height="84"></canvas>
+    </section>
+
+    <!-- Right Column: Tamil Transcript & Text Input -->
+    <section class="panel transcript-panel">
+      <h2 class="panel-title">LIVE TRANSCRIPT (தமிழ் / EN)</h2>
+      <div class="transcript-feed" id="transcriptFeed">
+        <div class="msg jarvis">
+          <div class="msg-meta">JARVIS • READY</div>
+          <div class="msg-body">வணக்கம் சார். ஜார்விஸ் தயாராக உள்ளது. பேசவும் அல்லது கீழே தட்டச்சு செய்யவும்.</div>
+        </div>
+      </div>
+
+      <form class="cmd-form" id="cmdForm">
+        <input
+          type="text"
+          id="cmdInput"
+          placeholder="தமிழ், Tanglish அல்லது English-ல் தட்டச்சு செய்யவும்..."
+          autocomplete="off"
+        />
+        <button type="submit" class="hud-btn primary">SEND</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
