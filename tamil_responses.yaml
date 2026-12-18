@@ -594,3 +594,47 @@ reasoning:
   missing_email_topic:
     ta: "எந்தத் தலைப்பில் மின்னஞ்சல் வரைவு எழுத வேண்டும் சார்?"
     en: "Please tell me the topic for the email draft, Sir."
+
+agent:
+  scrolled:
+    ta: "திரையை ஸ்க்ரோல் செய்தேன் சார்."
+    en: "Scrolled as requested, Sir."
+  window_switched:
+    ta: "அடுத்த விண்டோவுக்கு மாற்றிவிட்டேன் சார்."
+    en: "Switched to the next window, Sir."
+  minimized:
+    ta: "விண்டோவைச் சிறிதாக்கிவிட்டேன் சார்."
+    en: "Minimized the window, Sir."
+  enter_pressed:
+    ta: "என்டர் அழுத்திவிட்டேன் சார்."
+    en: "Pressed Enter, Sir."
+  confirm_organize:
+    ta: "{folder} கோப்புறையில் உள்ள கோப்புகளை வகை வாரியாக வரிசைப்படுத்தலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Shall I organize files inside {folder} by category, Sir? Say 'yes' or 'no'."
+  organized:
+    ta: "{folder} கோப்புறையில் {count} கோப்புகள் வரிசைப்படுத்தப்பட்டன சார்."
+    en: "Organized {count} files inside {folder}, Sir."
+  folder_created:
+    ta: "புதிய கோப்புறை {path} இடத்தில் உருவாக்கப்பட்டது சார்."
+    en: "Created folder at {path}, Sir."
+  file_created:
+    ta: "கோப்பு {path} இடத்தில் உருவாக்கப்பட்டது சார்."
+    en: "Created file at {path}, Sir."
+  file_read:
+    ta: "{name} கோப்பில் உள்ள தகவல் சார்: {content}"
+    en: "Contents of {name}, Sir: {content}"
+  missing_name:
+    ta: "கோப்பு அல்லது கோப்புறையின் பெயரைச் சொல்லுங்கள் சார்."
+    en: "Please specify the file or folder name, Sir."
+  confirm_command:
+    ta: "'{cmd}' என்ற கட்டளையை இயக்கலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Shall I run the command '{cmd}', Sir? Say 'yes' or 'no'."
+  command_done:
+    ta: "கட்டளை இயக்கப்பட்டது சார். முடிவு: {output}"
+    en: "Command executed, Sir. Output: {output}"
+  missing_command:
+    ta: "இயக்க வேண்டிய கட்டளையைச் சொல்லுங்கள் சார்."
+    en: "Please specify the command to run, Sir."
+  help:
+    ta: "கோப்பு உருவாக்க, போல்டர் உருவாக்க, அல்லது கட்டளை இயக்கச் சொல்லுங்கள் சார்."
+    en: "Tell me to create a file or folder, organize a directory, or run a command, Sir."

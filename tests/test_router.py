@@ -123,3 +123,46 @@ def test_router_falls_back_to_brain_when_unmatched() -> None:
     assert res.skill_name == "brain"
     assert "வணக்கம் சார்" in res.reply
     mock_brain.respond.assert_called_once()
+
+
+def test_brain_multi_step_agent_loop_mocked(tmp_path: object) -> None:
+    from pathlib import Path
+    from core.brain import Brain
+    from core.memory import Memory
+
+    cfg = load_config()
+    cfg["database"]["path"] = str(Path(str(tmp_path)) / "agent_test.db")
+    responses = load_responses()
+    mem = Memory(cfg)
+    brain = Brain(cfg, responses, mem)
+    skills = load_skills()
+
+    step1 = {
+        "message": {
+            "role": "assistant",
+            "tool_calls": [
+                {"function": {"name": "calculator", "arguments": {"query": "10 plus 5"}}}
+            ],
+        }
+    }
+    step2 = {
+        "message": {
+            "role": "assistant",
+            "content": "கணக்கீடு முடிந்தது சார், விடை பதினைந்து.",
+        }
+    }
+
+    with patch_brain_ollama(brain, [step1, step2]):
+        reply, used = brain.respond(
+            "10 plus 5 and then summarize",
+            lang="ta",
+            skills=skills,
+        )
+    assert used == "calculator"
+    assert "பதினைந்து" in reply
+
+
+def patch_brain_ollama(brain: object, responses: list[dict]) -> object:
+    from unittest.mock import patch
+
+    return patch.object(brain, "_call_ollama", side_effect=responses)

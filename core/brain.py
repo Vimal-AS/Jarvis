@@ -1,9 +1,10 @@
-"""Local Ollama LLM brain with tool-calling, memory context, and optional Gemini fallback."""
+"""Local Ollama LLM brain with multi-step tool-calling agent loop and Gemini fallback."""
 
 from __future__ import annotations
 
 import json
 import logging
+import re
 from typing import Any
 
 import requests
@@ -20,9 +21,11 @@ DEFAULT_SYSTEM_PROMPT = (
     "polite and witty, call the user 'சார்'."
 )
 
+_TEXT_TOOL_RE = re.compile(r"TOOL_CALL:\s*(\{.*?\})", re.DOTALL)
+
 
 class Brain:
-    """Conversational AI & tool-calling engine backed by Ollama (free/local) + optional Gemini."""
+    """Multi-step personal agent & conversational engine backed by Ollama + optional Gemini."""
 
     def __init__(
         self,
@@ -42,8 +45,15 @@ class Brain:
 
         api_keys = cfg.get("api_keys", {})
         self.gemini_api_key: str = str(api_keys.get("gemini_api_key", "") or "").strip()
+        self._tools_supported: bool = True
 
-    def _build_system_message(self, query: str, lang: str) -> str:
+    def _build_system_message(
+        self,
+        query: str,
+        lang: str,
+        skills: list[SkillSpec] | None = None,
+        include_text_tools: bool = False,
+    ) -> str:
         sections = [self.system_prompt]
         if lang == "en":
             sections.append("The user spoke in English. Reply concisely in natural English.")
@@ -56,6 +66,15 @@ class Brain:
         mem_ctx = self.memory.build_context_summary(query)
         if mem_ctx:
             sections.append(f"Context from memory:\n{mem_ctx}")
+
+        if include_text_tools and skills:
+            catalog = "\n".join(f"- {s.name}: {s.description}" for s in skills)
+            sections.append(
+                "You can execute personal actions using tools. If the user asks you to perform "
+                "an action, respond ONLY with one line:\n"
+                'TOOL_CALL: {"name": "<tool_name>", "query": "<command or arguments>"}\n'
+                f"Available tools:\n{catalog}"
+            )
 
         return "\n\n".join(sections)
 
@@ -88,46 +107,50 @@ class Brain:
 
     def _execute_tool_call(
         self,
-        tool_call: dict[str, Any],
+        name: str,
+        args: dict[str, Any],
         skills_map: dict[str, SkillSpec],
         original_query: str,
         lang: str,
-    ) -> str | None:
-        fn = tool_call.get("function", {})
-        name = str(fn.get("name", "")).strip()
+        extra_context: dict[str, Any] | None = None,
+    ) -> tuple[str | None, bool]:
+        """Run a skill tool call and return (output, pending_confirmation_was_set)."""
         skill = skills_map.get(name)
         if skill is None:
-            return None
+            return None, False
 
-        raw_args = fn.get("arguments", {})
-        if isinstance(raw_args, str):
-            try:
-                args = json.loads(raw_args) if raw_args.strip() else {}
-            except json.JSONDecodeError:
-                args = {}
-        elif isinstance(raw_args, dict):
-            args = raw_args
-        else:
-            args = {}
-
-        # Reconstruct query from extracted arguments or fall back to original utterance
         extracted_parts = [str(v).strip() for v in args.values() if str(v).strip()]
         tool_query = " ".join(extracted_parts) if extracted_parts else original_query
 
-        context = {
+        pending_triggered = False
+        orig_set_pending = (extra_context or {}).get("set_pending_action")
+
+        def _wrapped_set_pending(cb: Any) -> None:
+            nonlocal pending_triggered
+            pending_triggered = True
+            if callable(orig_set_pending):
+                orig_set_pending(cb, skill_name=name)
+
+        context: dict[str, Any] = {
             "cfg": self.cfg,
             "responses": self.responses,
             "memory": self.memory,
+            "brain": self,
             "lang": lang,
             "tool_args": args,
             "via_llm_tool": True,
         }
+        if extra_context:
+            context.update(extra_context)
+        if callable(orig_set_pending):
+            context["set_pending_action"] = _wrapped_set_pending
+
         try:
-            logger.info("Executing LLM tool call '%s' with args=%s", name, args)
-            return skill.handler(tool_query, context)
+            logger.info("Executing agent tool '%s' with query=%r", name, tool_query)
+            return skill.handler(tool_query, context), pending_triggered
         except Exception as exc:
-            logger.exception("Tool '%s' failed during LLM call: %s", name, exc)
-            return get_response(self.responses, "system.error_generic", lang)
+            logger.exception("Tool '%s' failed during agent call: %s", name, exc)
+            return get_response(self.responses, "system.error_generic", lang), False
 
     def _call_ollama(
         self,
@@ -140,7 +163,7 @@ class Brain:
             "stream": False,
             "options": {"temperature": self.temperature},
         }
-        if tools:
+        if tools and self._tools_supported:
             payload["tools"] = tools
 
         resp = requests.post(
@@ -148,9 +171,9 @@ class Brain:
             json=payload,
             timeout=45,
         )
-        if resp.status_code == 400 and tools:
-            # Model may not support native Ollama tool calling; retry as plain chat
-            logger.debug("Model %s rejected tools param; retrying without tools.", self.model)
+        if resp.status_code == 400 and "tools" in payload:
+            logger.info("Model %s rejected native tools; switching to text-tool fallback.", self.model)
+            self._tools_supported = False
             payload.pop("tools", None)
             resp = requests.post(
                 f"{self.ollama_url}/api/chat",
@@ -191,37 +214,99 @@ class Brain:
         parts = candidates[0].get("content", {}).get("parts", [])
         return " ".join(p.get("text", "") for p in parts).strip()
 
+    @staticmethod
+    def _parse_tool_args(raw_args: Any) -> dict[str, Any]:
+        if isinstance(raw_args, dict):
+            return raw_args
+        if isinstance(raw_args, str) and raw_args.strip():
+            try:
+                parsed = json.loads(raw_args)
+                return parsed if isinstance(parsed, dict) else {"query": raw_args}
+            except json.JSONDecodeError:
+                return {"query": raw_args}
+        return {}
+
     def respond(
         self,
         query: str,
         lang: str = "ta",
         skills: list[SkillSpec] | None = None,
+        extra_context: dict[str, Any] | None = None,
     ) -> tuple[str, str | None]:
-        """Generate a reply (and optional invoked skill name) using Ollama or Gemini fallback."""
-        system_msg = self._build_system_message(query, lang)
+        """Run multi-step Ollama agent loop (up to 4 tool steps) or Gemini fallback."""
+        skills_map = {s.name: s for s in (skills or [])}
+        tools = self._skills_to_ollama_tools(skills)
+
+        system_msg = self._build_system_message(
+            query,
+            lang,
+            skills=skills,
+            include_text_tools=not self._tools_supported,
+        )
         messages: list[dict[str, Any]] = [{"role": "system", "content": system_msg}]
         messages.extend(self.memory.get_recent_messages())
         messages.append({"role": "user", "content": query})
-
-        skills_map = {s.name: s for s in (skills or [])}
-        tools = self._skills_to_ollama_tools(skills)
 
         reply = ""
         used_skill: str | None = None
 
         try:
-            data = self._call_ollama(messages, tools=tools or None)
-            msg = data.get("message", {})
-            tool_calls = msg.get("tool_calls") or []
-            if tool_calls:
-                first_call = tool_calls[0]
-                tool_name = first_call.get("function", {}).get("name")
-                tool_output = self._execute_tool_call(first_call, skills_map, query, lang)
-                if tool_output:
-                    reply = tool_output
-                    used_skill = tool_name
-            if not reply:
-                reply = str(msg.get("content", "")).strip()
+            for _step in range(4):
+                data = self._call_ollama(messages, tools=tools or None)
+                msg = data.get("message", {})
+                tool_calls = msg.get("tool_calls") or []
+
+                # Native Ollama tool_calls handling
+                if tool_calls:
+                    messages.append(msg)
+                    last_output = ""
+                    for call in tool_calls:
+                        fn = call.get("function", {})
+                        tool_name = str(fn.get("name", "")).strip()
+                        args = self._parse_tool_args(fn.get("arguments"))
+                        out, pending_set = self._execute_tool_call(
+                            tool_name, args, skills_map, query, lang, extra_context
+                        )
+                        used_skill = tool_name
+                        last_output = out or ""
+                        if pending_set:
+                            # Return confirmation prompt directly so user hears exact read-back
+                            reply = last_output
+                            break
+                        messages.append({"role": "tool", "content": last_output})
+                    if reply:
+                        break
+                    # For single simple skill call, return crisp template output if already concise
+                    if len(tool_calls) == 1 and last_output and not self._looks_multi_step(query):
+                        reply = last_output
+                        break
+                    continue
+
+                content = str(msg.get("content", "")).strip()
+
+                # Text-mode TOOL_CALL fallback for models like gemma3 without native tools
+                text_match = _TEXT_TOOL_RE.search(content)
+                if text_match and skills_map:
+                    try:
+                        call_obj = json.loads(text_match.group(1))
+                        tool_name = str(call_obj.get("name", "")).strip()
+                        tool_q = str(call_obj.get("query", query)).strip()
+                        out, pending_set = self._execute_tool_call(
+                            tool_name, {"query": tool_q}, skills_map, query, lang, extra_context
+                        )
+                        if out is not None:
+                            used_skill = tool_name
+                            if pending_set or not self._looks_multi_step(query):
+                                reply = out
+                                break
+                            messages.append({"role": "assistant", "content": content})
+                            messages.append({"role": "user", "content": f"Tool '{tool_name}' result: {out}\nNow continue or give final reply."})
+                            continue
+                    except Exception:
+                        pass
+
+                reply = content
+                break
         except Exception as ollama_exc:
             logger.warning("Ollama unavailable (%s)", ollama_exc)
             if self.gemini_api_key:
@@ -239,3 +324,11 @@ class Brain:
         self.memory.add_turn("user", query, lang=lang)
         self.memory.add_turn("assistant", reply, lang=lang)
         return reply, used_skill
+
+    @staticmethod
+    def _looks_multi_step(query: str) -> bool:
+        lowered = query.lower()
+        return any(
+            sep in lowered
+            for sep in (" and then ", " then ", " மற்றும் ", " அப்புறம் ", " apram ", " athukapram ")
+        )

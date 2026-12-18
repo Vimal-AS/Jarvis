@@ -138,3 +138,23 @@ def test_calculator_skill() -> None:
         {"cfg": cfg, "responses": responses, "lang": "en"},
     )
     assert "zero" in zero_res.lower()
+
+
+def test_agent_tasks_file_and_command_confirmation(tmp_path: Path) -> None:
+    cfg, responses, _ = _build_ctx(tmp_path=tmp_path)
+    skills = load_skills()
+    router = Router(skills=skills, cfg=cfg, responses=responses)
+
+    with patch("skills.agent_tasks.NOTES_DIR", tmp_path), patch.dict(
+        "skills.agent_tasks._BASE_LOCATIONS", {"notes": tmp_path}
+    ):
+        res_create = router.route("create file in notes demo.txt with hello jarvis")
+        assert res_create.skill_name == "agent_tasks"
+        assert (tmp_path / "demo.txt").read_text(encoding="utf-8") == "hello jarvis"
+
+    # Command execution must ask for confirmation first
+    res_cmd = router.route("run command echo hi")
+    assert res_cmd.skill_name == "agent_tasks"
+    assert "echo hi" in res_cmd.reply
+    res_cancel = router.route("வேண்டாம்")
+    assert res_cancel.control_action == "cancelled"

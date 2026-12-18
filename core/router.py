@@ -190,13 +190,14 @@ class Router:
                 control_action="stop",
             )
 
+        def _set_pending(cb: Callable[[str], str], skill_name: str | None = None) -> None:
+            self._pending_action = cb
+            self._pending_skill = skill_name
+
         # 2. Rule-based multilingual skill matching
         skill, matched_kw = self.match_skill(cleaned)
         if skill is not None:
             logger.info("Matched skill '%s' via keyword '%s' (lang=%s)", skill.name, matched_kw, reply_lang)
-            def _set_pending(cb: Callable[[str], str]) -> None:
-                self._pending_action = cb
-                self._pending_skill = skill.name
 
             context = {
                 "cfg": self.cfg,
@@ -206,7 +207,7 @@ class Router:
                 "speaker": self.speaker,
                 "listener": self.listener,
                 "skills": self.skills,
-                "set_pending_action": _set_pending,
+                "set_pending_action": lambda cb, skill_name=skill.name: _set_pending(cb, skill_name),
                 "lang": reply_lang,
                 "detected_lang": detected,
                 "matched_keyword": matched_kw,
@@ -221,10 +222,21 @@ class Router:
                 self.memory.add_turn("assistant", reply, lang=reply_lang)
             return RouteResult(reply=reply, reply_lang=reply_lang, skill_name=skill.name)
 
-        # 3. Optional LLM Brain (tool-calling + general chat)
+        # 3. Optional LLM Brain (multi-step tool-calling + general chat)
         if self.brain is not None:
             try:
-                reply, used_skill = self.brain.respond(cleaned, lang=reply_lang, skills=self.skills)
+                extra_ctx = {
+                    "speaker": self.speaker,
+                    "listener": self.listener,
+                    "skills": self.skills,
+                    "set_pending_action": _set_pending,
+                }
+                reply, used_skill = self.brain.respond(
+                    cleaned,
+                    lang=reply_lang,
+                    skills=self.skills,
+                    extra_context=extra_ctx,
+                )
                 return RouteResult(
                     reply=reply,
                     reply_lang=reply_lang,
