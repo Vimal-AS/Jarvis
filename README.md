@@ -139,6 +139,14 @@ All core skills (weather, news, Wikipedia, DuckDuckGo, calculator, currency, tra
 | **Vision (OCR / LLaVA)** | திரையில் என்ன இருக்கிறது / திரையைப் படி | screen la enna irukku | what's on my screen / ocr / read camera text |
 | **Fun & Easter Eggs** | கதை சொல் / விடுகதை / நாணயம் சுண்டு / நிலை அறிக்கை / பார்ட்டி மோட் | kathai sollu / toss podu | tell me a story / riddle / flip a coin / roll dice / status report / run diagnostics / party mode |
 | **Smart Reasoning** | கிளிப்போர்டை சுருக்கு / கோடை விளக்கு / மின்னஞ்சல் வரை | clipboard summarize pannu | summarize clipboard / explain code / draft email |
+| **PDF & Documents** | pdf சுருக்கு `<file>` / ஆவணம் படி | pdf summarize pannu `<file>` | summarize pdf `<file>` / ask pdf `<file>` |
+| **YouTube Summarizer** | இந்த யூடியூப் வீடியோவை சுருக்கு `<url>` | youtube video summarize pannu | summarize youtube video `<url>` |
+| **Browser Automation** | வெப்சைட் தகவல் எடு `<url>` | auto browse `<url>` | extract from `<url>` / auto search `<topic>` |
+| **Routines / Macros** | கோடிங் மோட் / படிப்பு மோட் / வேலை மோட் / இரவு மோட் | coding mode on pannu | coding mode / study mode / work mode / night mode |
+| **Email Inbox & Reply** | படிக்காத மின்னஞ்சல்கள் / மின்னஞ்சலுக்கு பதில் அனுப்பு | unread email padi / email reply pannu | check my emails / reply to latest email |
+| **Proactive Monitor** | கணினி ஆரோக்கியம் / எச்சரிக்கை இயக்கு / நிறுத்து | system health check | system health / enable monitor / disable monitor |
+| **Offline Tamil Voice** | ஆஃப்லைன் தமிழ் குரல் | offline tamil voice | check offline voice / setup offline voice |
+| **Personal Agent Ops** | போல்டர் உருவாக்கு / கோப்பு உருவாக்கு / டவுன்லோட்ஸ் ஒழுங்குபடுத்து / கட்டளையை இயக்கு | folder create pannu / open pannu | create folder / create file / organize downloads / open `<app/folder>` / close `<app/folder>` |
 
 ---
 

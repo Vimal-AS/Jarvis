@@ -217,11 +217,21 @@ class Speaker:
         return self._play_audio_file(audio_path, block=block)
 
     def _speak_offline(self, text: str, lang: str) -> bool:
-        """Offline TTS fallback: Piper for Tamil if configured, else pyttsx3 for English."""
+        """Offline TTS fallback: Piper for Tamil if configured/in data/voices, else pyttsx3 for English."""
         if lang == "ta":
-            if self.piper_exe and self.piper_tamil_model:
-                exe_path = Path(self.piper_exe)
-                model_path = Path(self.piper_tamil_model)
+            exe = self.piper_exe
+            model = self.piper_tamil_model
+            if not exe or not model:
+                try:
+                    from skills.offline_voice import detect_piper_setup
+
+                    exe, model = detect_piper_setup(self.cfg)
+                except Exception:
+                    pass
+
+            if exe and model:
+                exe_path = Path(exe)
+                model_path = Path(model)
                 if exe_path.exists() and model_path.exists() and self._mixer_ready:
                     return self._speak_piper(text, exe_path, model_path)
 

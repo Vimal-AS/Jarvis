@@ -87,3 +87,23 @@ gui:
   port: 5050
   open_browser: true
   tray_enabled: true
+
+monitor:
+  enabled: true
+  interval_seconds: 60
+  low_battery_threshold: 20
+  high_cpu_threshold: 92
+  high_ram_threshold: 92
+
+routines:
+  coding:
+    apps: ["vscode", "terminal"]
+    volume: 35
+  study:
+    apps: ["notepad"]
+    brightness: 70
+  work:
+    apps: ["chrome", "explorer"]
+  night:
+    brightness: 25
+    volume: 20

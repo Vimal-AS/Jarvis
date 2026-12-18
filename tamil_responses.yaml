@@ -644,3 +644,101 @@ agent:
   help:
     ta: "கோப்பு உருவாக்க, போல்டர் உருவாக்க, அல்லது கட்டளை இயக்கச் சொல்லுங்கள் சார்."
     en: "Tell me to create a file or folder, organize a directory, or run a command, Sir."
+
+document:
+  not_found:
+    ta: "அந்த ஆவணம் அல்லது PDF கோப்பைக் கண்டுபிடிக்க முடியவில்லை சார்."
+    en: "I could not find that PDF or document file, Sir."
+  empty:
+    ta: "'{name}' கோப்பில் படிக்கக்கூடிய உரை எதுவும் இல்லை சார்."
+    en: "There was no readable text inside '{name}', Sir."
+  summary:
+    ta: "'{name}' கோப்பின் சுருக்கம் சார்: {summary}"
+    en: "Summary of '{name}', Sir: {summary}"
+  error:
+    ta: "மன்னிக்கவும் சார், அந்த ஆவணத்தைப் படிப்பதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not read that document."
+
+browser_auto:
+  extracted:
+    ta: "{title} பக்கத்திலிருந்து கிடைத்த தகவல் சார்: {summary}"
+    en: "Extracted from {title}, Sir: {summary}"
+  empty:
+    ta: "{url} பக்கத்தில் உரை எதுவும் கிடைக்கவில்லை சார்."
+    en: "No readable text found on {url}, Sir."
+  opened_search:
+    ta: "'{query}' குறித்த தேடலை உலாவியில் தானாகத் திறக்கிறேன் சார்."
+    en: "Opening automated search for '{query}' in your browser, Sir."
+  missing_target:
+    ta: "எந்த இணையதளம் அல்லது தலைப்பைத் தேட வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please specify a website URL or search topic, Sir."
+  error:
+    ta: "மன்னிக்கவும் சார், பிரவுசர் ஆட்டோமேஷனில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, browser automation encountered an error."
+
+youtube_summary:
+  missing_video:
+    ta: "சுருக்க வேண்டிய யூடியூப் வீடியோ இணைப்பு அல்லது பெயரைச் சொல்லுங்கள் சார்."
+    en: "Please share a YouTube video link or title to summarize, Sir."
+  no_transcript:
+    ta: "அந்த யூடியூப் வீடியோவுக்கு வசன வரிகள் (transcript) கிடைக்கவில்லை சார்."
+    en: "No transcript or captions are available for that YouTube video, Sir."
+  summary:
+    ta: "யூடியூப் வீடியோவின் சுருக்கம் சார்: {summary}"
+    en: "YouTube video summary, Sir: {summary}"
+  error:
+    ta: "மன்னிக்கவும் சார், யூடியூப் வீடியோவைச் சுருக்க முடியவில்லை."
+    en: "Sorry Sir, I could not summarize that YouTube video."
+
+monitor:
+  enabled:
+    ta: "பின்னணி கணினி கண்காணிப்பு இயக்கப்பட்டது சார்."
+    en: "Background system monitoring enabled, Sir."
+  disabled:
+    ta: "பின்னணி கணினி கண்காணிப்பு நிறுத்தப்பட்டது சார்."
+    en: "Background system monitoring disabled, Sir."
+  low_battery:
+    ta: "கவனியுங்கள் சார்! பேட்டரி {percent} சதவீதத்திற்குக் கீழ் உள்ளது, தயவுசெய்து சார்ஜர் இணைக்கவும்."
+    en: "Attention Sir! Battery is down to {percent} percent. Please plug in your charger."
+  high_cpu:
+    ta: "எச்சரிக்கை சார்! சிபியு பயன்பாடு {percent} சதவீதத்தைத் தாண்டியுள்ளது."
+    en: "Warning Sir! CPU usage is high at {percent} percent."
+  high_ram:
+    ta: "எச்சரிக்கை சார்! ரேம் நினைவகப் பயன்பாடு {percent} சதவீதமாக உள்ளது."
+    en: "Warning Sir! RAM usage is high at {percent} percent."
+  internet_lost:
+    ta: "இணைய இணைப்பு துண்டிக்கப்பட்டுள்ளது சார்."
+    en: "Internet connection appears to be offline, Sir."
+  internet_restored:
+    ta: "இணைய இணைப்பு மீண்டும் வந்துவிட்டது சார்."
+    en: "Internet connection has been restored, Sir."
+  health_summary:
+    ta: "கணினி ஆரோக்கியம்: சிபியு {cpu} சதவீதம், ரேம் {ram} சதவீதம், பேட்டரி {battery}, இணையம் {net} சார்."
+    en: "System health: CPU {cpu}%, RAM {ram}%, Battery {battery}, Internet {net}, Sir."
+
+routines:
+  activated:
+    ta: "{name} மோட் இயக்கப்பட்டது சார்."
+    en: "{name} mode activated, Sir."
+  not_found:
+    ta: "அந்த மோட் கிடைக்கவில்லை சார். கிடைக்கும் மோடுகள்: {routines}."
+    en: "Routine not found, Sir. Available routines: {routines}."
+
+email_reader:
+  no_unread:
+    ta: "உங்கள் இன்பாக்ஸில் படிக்காத புதிய மின்னஞ்சல்கள் எதுவும் இல்லை சார்."
+    en: "You have no unread emails in your inbox, Sir."
+  unread_list:
+    ta: "படிக்காத {count} புதிய மின்னஞ்சல்கள் உள்ளன சார்: {items}"
+    en: "You have {count} unread emails, Sir: {items}"
+  error:
+    ta: "மன்னிக்கவும் சார், மின்னஞ்சல்களைப் படிப்பதில் சிக்கல் ஏற்பட்டது."
+    en: "Sorry Sir, I could not read your inbox."
+
+offline_voice:
+  ready:
+    ta: "ஆஃப்லைன் தமிழ் Piper குரல் ({model}) தயாராக உள்ளது சார்."
+    en: "Offline Tamil Piper voice ({model}) is ready, Sir."
+  setup_guide:
+    ta: "ஆஃப்லைன் தமிழ் குரல் இன்னும் அமைக்கப்படவில்லை சார். இலவச Piper Windows binary மற்றும் Tamil .onnx மாடலை {folder} கோப்புறையில் வைக்கவும்."
+    en: "Offline Tamil Piper voice is not installed yet, Sir. Place piper.exe and a Tamil .onnx voice model inside {folder}."

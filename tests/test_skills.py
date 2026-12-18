@@ -197,3 +197,75 @@ def test_system_apps_open_close_folder_and_app(tmp_path: Path) -> None:
     with patch("skills.youtube_open.webbrowser.open"):
         res_yt = router.route("open youtube")
         assert res_yt.skill_name == "youtube_open"
+
+
+def test_new_seven_features(tmp_path: Path) -> None:
+    from core.monitor import ProactiveMonitor
+    from skills.offline_voice import detect_piper_setup
+
+    cfg, responses, _ = _build_ctx(tmp_path=tmp_path)
+    skills = load_skills()
+    monitor = ProactiveMonitor(cfg, responses)
+    router = Router(skills=skills, cfg=cfg, responses=responses, monitor=monitor)
+
+    # 1. Document / PDF skill
+    doc_file = tmp_path / "project_plan.txt"
+    doc_file.write_text("JARVIS is a Tamil-first voice assistant built in Python.", encoding="utf-8")
+    with patch("skills.document_skill._search_roots", return_value=[tmp_path]):
+        doc_res = router.route("summarize document project_plan")
+        assert doc_res.skill_name == "document"
+        assert "JARVIS" in doc_res.reply
+
+    # 2. Browser automation skill
+    with patch("skills.browser_auto._fetch_rendered_text", return_value=("Example", "Python 3.12 features")):
+        br_res = router.route("extract from https://example.com")
+        assert br_res.skill_name == "browser_auto"
+        assert "Python 3.12" in br_res.reply
+
+    # 3. Proactive monitor
+    low_bat = MagicMock(percent=15, power_plugged=False)
+    with patch("core.monitor.psutil.sensors_battery", return_value=low_bat), patch(
+        "core.monitor.psutil.cpu_percent", return_value=10.0
+    ), patch("core.monitor.ProactiveMonitor.check_internet", return_value=True):
+        alerts = monitor.check_once(lang="ta")
+        assert len(alerts) == 1 and "பேட்டரி" in alerts[0]
+    mon_off = router.route("disable monitor")
+    assert mon_off.skill_name == "monitor" and monitor.enabled is False
+
+    # 4. Routines / macros
+    with patch("skills.routines.apps_handle") as mock_apps, patch("skills.routines.hw_handle") as mock_hw:
+        rt_res = router.route("coding mode on pannu")
+        assert rt_res.skill_name == "routines"
+        assert mock_apps.call_count == 2
+        mock_hw.assert_called_once()
+
+    # 5. Email reader + confirmed smart reply
+    cfg["api_keys"]["gmail_address"] = "test@gmail.com"
+    cfg["api_keys"]["gmail_app_password"] = "abcd efgh ijkl mnop"
+    unread_mock = [{"from_name": "Ravi", "from_addr": "ravi@example.com", "subject": "Meeting"}]
+    with patch("skills.email_reader._fetch_unread", return_value=unread_mock):
+        em_res = router.route("check my emails")
+        assert em_res.skill_name == "email_reader"
+        assert "Ravi" in em_res.reply
+        rep_res = router.route("reply to latest email saying I will join at 5")
+        assert "ravi@example.com" in rep_res.reply
+        cancel_res = router.route("no")
+        assert cancel_res.control_action == "cancelled"
+
+    # 6. Offline Tamil Piper voice auto-discovery
+    voices_dir = tmp_path / "voices"
+    voices_dir.mkdir()
+    (voices_dir / "piper.exe").write_text("", encoding="utf-8")
+    (voices_dir / "ta_IN-valluvar.onnx").write_text("", encoding="utf-8")
+    with patch("skills.offline_voice.VOICES_DIR", voices_dir):
+        exe, model = detect_piper_setup(cfg)
+        assert exe.endswith("piper.exe") and model.endswith("ta_IN-valluvar.onnx")
+        ov_res = router.route("check offline voice")
+        assert ov_res.skill_name == "offline_voice"
+        assert "ta_IN-valluvar.onnx" in ov_res.reply
+
+    # 7. YouTube transcript summarizer
+    with patch("skills.youtube_summary._fetch_transcript_text", return_value="Today we learn Tamil NLP in Python."):
+        yt_sum = router.route("summarize youtube video https://youtu.be/dQw4w9WgXcQ")
+        assert yt_sum.skill_name == "youtube_summary"
+        assert "Tamil NLP" in yt_sum.reply

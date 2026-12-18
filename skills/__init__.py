@@ -35,14 +35,17 @@ def load_skills(skills_dir: Path | None = None) -> list[SkillSpec]:
 
         module_name = f"skills.{py_file.stem}"
         try:
-            spec = importlib.util.spec_from_file_location(module_name, py_file)
-            if spec is None or spec.loader is None:
-                continue
-            module = importlib.util.module_from_spec(spec)
             import sys
 
-            sys.modules[module_name] = module
-            spec.loader.exec_module(module)
+            if module_name in sys.modules:
+                module = sys.modules[module_name]
+            else:
+                spec = importlib.util.spec_from_file_location(module_name, py_file)
+                if spec is None or spec.loader is None:
+                    continue
+                module = importlib.util.module_from_spec(spec)
+                sys.modules[module_name] = module
+                spec.loader.exec_module(module)
 
             register_fn = getattr(module, "register", None)
             if not callable(register_fn):

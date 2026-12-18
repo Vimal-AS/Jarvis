@@ -54,3 +54,9 @@ pystray==0.19.5
 
 # Testing
 pytest==8.3.5
+
+# Document RAG, YouTube Transcripts & Browser Automation
+pypdf==5.4.0
+python-docx==1.1.2
+youtube-transcript-api==1.0.3
+playwright==1.51.0

@@ -11,6 +11,7 @@ from core.config import ensure_utf8_environment, load_config, load_responses, se
 from core.lang_utils import get_response
 from core.listener import Listener
 from core.memory import Memory
+from core.monitor import ProactiveMonitor
 from core.router import Router
 from core.speaker import Speaker
 from skills import load_skills
@@ -34,6 +35,7 @@ def build_runtime(lang_override: str | None = None) -> tuple[dict, dict, Speaker
         listener.create_barge_in_watcher(speaker.interrupt_words)
     )
 
+    monitor = ProactiveMonitor(cfg, responses, speaker=speaker)
     skills = load_skills()
     router = Router(
         skills=skills,
@@ -43,6 +45,7 @@ def build_runtime(lang_override: str | None = None) -> tuple[dict, dict, Speaker
         memory=memory,
         speaker=speaker,
         listener=listener,
+        monitor=monitor,
     )
     return cfg, responses, speaker, listener, router
 
@@ -65,6 +68,8 @@ def run_loop(
     stop_event = threading.Event()
     hud_server = None
     tray = None
+    if router.monitor is not None and not once:
+        router.monitor.start()
 
     if with_gui:
         import time
@@ -165,6 +170,8 @@ def run_loop(
         print(f"[JARVIS] {bye}")
         speaker.speak(bye, lang=router.active_lang)
     finally:
+        if router.monitor is not None:
+            router.monitor.stop()
         if hud_server is not None:
             hud_server.stop()
         if tray is not None:

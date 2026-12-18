@@ -12,6 +12,7 @@ __pycache__/
 # Runtime Data & Logs
 data/jarvis.db
 data/jarvis.log*
+data/voices/
 data/notes/*
 !data/notes/.gitkeep
 

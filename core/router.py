@@ -67,6 +67,7 @@ class Router:
         memory: Any = None,
         speaker: Any = None,
         listener: Any = None,
+        monitor: Any = None,
     ) -> None:
         self.skills = skills
         self.cfg = cfg
@@ -75,6 +76,7 @@ class Router:
         self.memory = memory
         self.speaker = speaker
         self.listener = listener
+        self.monitor = monitor
         self.active_lang: str = cfg.get("language", {}).get("default", "ta")
         self.auto_detect: bool = bool(cfg.get("language", {}).get("auto_detect", True))
         self._pending_action: Callable[[str], str] | None = None
@@ -206,6 +208,7 @@ class Router:
                 "brain": self.brain,
                 "speaker": self.speaker,
                 "listener": self.listener,
+                "monitor": self.monitor,
                 "skills": self.skills,
                 "set_pending_action": lambda cb, skill_name=skill.name: _set_pending(cb, skill_name),
                 "lang": reply_lang,
@@ -228,6 +231,7 @@ class Router:
                 extra_ctx = {
                     "speaker": self.speaker,
                     "listener": self.listener,
+                    "monitor": self.monitor,
                     "skills": self.skills,
                     "set_pending_action": _set_pending,
                 }
