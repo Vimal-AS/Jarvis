@@ -742,3 +742,142 @@ offline_voice:
   setup_guide:
     ta: "ஆஃப்லைன் தமிழ் குரல் இன்னும் அமைக்கப்படவில்லை சார். இலவச Piper Windows binary மற்றும் Tamil .onnx மாடலை {folder} கோப்புறையில் வைக்கவும்."
     en: "Offline Tamil Piper voice is not installed yet, Sir. Place piper.exe and a Tamil .onnx voice model inside {folder}."
+
+screen_agent:
+  clicked:
+    ta: "திரையில் உள்ள '{target}' பட்டனை கிளிக் செய்துவிட்டேன் சார்."
+    en: "Clicked '{target}' on your screen, Sir."
+  not_found:
+    ta: "திரையில் '{target}' என்ற எழுத்து அல்லது பட்டன் தென்படவில்லை சார்."
+    en: "I could not find '{target}' on your screen, Sir."
+  missing_target:
+    ta: "திரையில் எதை கிளிக் செய்ய வேண்டும் என்று சொல்லுங்கள் சார்."
+    en: "Please tell me which button or text to click, Sir."
+  no_error_text:
+    ta: "திரையில் பிழை உரை எதுவும் தென்படவில்லை சார்."
+    en: "No readable error text was detected on screen, Sir."
+
+telegram:
+  not_configured:
+    ta: "டெலிகிராம் ரிமோட் இயக்க .env கோப்பில் TELEGRAM_BOT_TOKEN அமைக்கவும் சார்."
+    en: "Please set TELEGRAM_BOT_TOKEN in .env (free via @BotFather) to enable Telegram remote control, Sir."
+  started:
+    ta: "டெலிகிராம் மொபைல் ரிமோட் போட் தொடங்கியது சார். போனிலிருந்து கட்டளைகளை அனுப்பலாம்."
+    en: "Telegram mobile remote bot started, Sir. You can now send commands from your phone."
+  stopped:
+    ta: "டெலிகிராம் ரிமோட் போட் நிறுத்தப்பட்டது சார்."
+    en: "Telegram remote bot stopped, Sir."
+  running:
+    ta: "டெலிகிராம் ரிமோட் போட் இப்போது இயக்கத்தில் உள்ளது சார்."
+    en: "Telegram remote bot is currently running, Sir."
+  not_running:
+    ta: "டெலிகிராம் ரிமோட் போட் இப்போது இயங்கவில்லை சார்."
+    en: "Telegram remote bot is not currently running, Sir."
+
+clip_history:
+  list:
+    ta: "கிளிப்போர்டு வரலாற்றில் கடைசி {count} பதிவுகள் சார்: {items}"
+    en: "Last {count} clipboard entries, Sir: {items}"
+  empty:
+    ta: "கிளிப்போர்டு வரலாறு காலியாக உள்ளது சார்."
+    en: "Clipboard history is empty, Sir."
+  restored:
+    ta: "{index}-வது கிளிப்போர்டு பதிவு மீட்டெடுக்கப்பட்டது சார்: {text}"
+    en: "Restored clipboard entry {index}, Sir: {text}"
+  not_found:
+    ta: "அந்தக் கிளிப்போர்டு பதிவு கிடைக்கவில்லை சார்."
+    en: "No matching clipboard entry was found, Sir."
+  cleared:
+    ta: "கிளிப்போர்டு வரலாறு அழிக்கப்பட்டது சார்."
+    en: "Clipboard history cleared, Sir."
+
+pomodoro:
+  started:
+    ta: "போமோடோரோ தொடங்கப்பட்டது சார். {work} நிமிடம் கவனம், பிறகு {brk} நிமிடம் ஓய்வு."
+    en: "Focus mode started for {work} minutes, followed by a {brk}-minute break, Sir."
+  break_start:
+    ta: "சபாஷ் சார்! {minutes} நிமிடம் ஓய்வு எடுத்துக்கொள்ளுங்கள்."
+    en: "Great focus, Sir! Take a {minutes}-minute break now."
+  completed:
+    ta: "போமோடோரோ சுற்று முடிந்தது சார்! அடுத்த பணிக்குத் தயாராகலாம்."
+    en: "Pomodoro cycle complete, Sir! Ready for the next round."
+  status:
+    ta: "இப்போது {phase} நிலையில் இன்னும் {minutes} நிமிடம் உள்ளது சார்."
+    en: "Currently in {phase} phase with {minutes} minute(s) remaining, Sir."
+  not_active:
+    ta: "இப்போது எந்த focus timer-ம் இயங்கவில்லை சார்."
+    en: "No active Pomodoro session right now, Sir."
+  stopped:
+    ta: "Focus mode நிறுத்தப்பட்டது சார்."
+    en: "Pomodoro focus mode stopped, Sir."
+
+expense:
+  saved:
+    ta: "{amount} ரூபாய் ({category}) செலவு பதிவு செய்யப்பட்டது சார்."
+    en: "Logged {amount} rupees under {category}, Sir."
+  summary:
+    ta: "{period} மொத்த செலவு {amount} ரூபாய் ({count} பதிவுகள்) சார்."
+    en: "Total spending {period}: {amount} rupees across {count} entries, Sir."
+  deleted:
+    ta: "கடைசி செலவு பதிவு ({amount} ரூபாய்) நீக்கப்பட்டது சார்."
+    en: "Deleted the last expense entry of {amount} rupees, Sir."
+  empty:
+    ta: "செலவுப் பதிவுகள் எதுவும் இல்லை சார்."
+    en: "No expense entries found, Sir."
+  missing_amount:
+    ta: "செலவுத் தொகையைச் சொல்லுங்கள் சார். உதாரணமாக: இன்று டீக்கு 30 ரூபாய் செலவு."
+    en: "Please mention the expense amount, e.g., spent 250 on lunch."
+
+meeting:
+  started:
+    ta: "மீட்டிங் ஆடியோ பதிவு தொடங்கியது சார். முடிக்க 'ரெக்கார்டிங் நிறுத்து' என்று சொல்லுங்கள்."
+    en: "Meeting recording started, Sir. Say 'stop recording' when finished."
+  already_recording:
+    ta: "ஏற்கனவே பதிவு நடந்து கொண்டிருக்கிறது சார்."
+    en: "A recording is already in progress, Sir."
+  not_recording:
+    ta: "இப்போது எந்தப் பதிவும் நடக்கவில்லை சார்."
+    en: "No active recording to stop, Sir."
+  no_audio:
+    ta: "பதிவு செய்யப்பட்ட ஆடியோ கிடைக்கவில்லை சார்."
+    en: "No recorded audio was captured, Sir."
+  saved:
+    ta: "மீட்டிங் குறிப்புகள் {path} கோப்பில் சேமிக்கப்பட்டன சார்: {summary}"
+    en: "Meeting notes saved to {path}, Sir: {summary}"
+
+personal_dates:
+  saved:
+    ta: "{name} அவர்களின் {kind} ({date}) நினைவூட்டலாகச் சேமிக்கப்பட்டது சார்."
+    en: "Saved {name}'s {kind} on {date}, Sir."
+  list:
+    ta: "பதிவு செய்யப்பட்ட முக்கிய தேதிகள் சார்: {items}"
+    en: "Saved personal dates, Sir: {items}"
+  empty:
+    ta: "பிறந்தநாள் அல்லது நினைவு நாட்கள் எதுவும் சேமிக்கப்படவில்லை சார்."
+    en: "No birthdays or anniversaries saved yet, Sir."
+  missing_date:
+    ta: "தேதியை MM-DD வடிவத்தில் சொல்லுங்கள் சார். உதாரணமாக: 05-14."
+    en: "Please provide the date in MM-DD format, e.g., add birthday Ravi 05-14."
+  missing_name:
+    ta: "பெயரைச் சொல்லுங்கள் சார்."
+    en: "Please specify the person's name, Sir."
+  missing_time:
+    ta: "நேரத்தை HH:MM வடிவத்தில் சொல்லுங்கள் சார். உதாரணமாக: 08:00."
+    en: "Please specify the briefing time in HH:MM format, e.g., 08:00."
+  briefing_scheduled:
+    ta: "தினசரி காலை வணக்கம் briefing {time} மணிக்கு அமைக்கப்பட்டது சார்."
+    en: "Daily auto-briefing scheduled for {time}, Sir."
+
+duplicates:
+  none:
+    ta: "நகல் கோப்புகள் (duplicate files) எதுவும் கிடைக்கவில்லை சார்."
+    en: "No duplicate files were found, Sir."
+  found:
+    ta: "{count} நகல் கோப்புகள் ({mb} MB) கிடைத்தன சார். உதாரணம்: {sample}. நீக்க 'clean duplicate files' என்று சொல்லுங்கள்."
+    en: "Found {count} duplicate files ({mb} MB), e.g., {sample}. Say 'clean duplicate files' to remove them."
+  confirm_delete:
+    ta: "{count} நகல் கோப்புகளை ({mb} MB) நீக்கலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Delete {count} duplicate files to free {mb} MB, Sir? Say 'yes' or 'no'."
+  deleted:
+    ta: "{count} நகல் கோப்புகள் நீக்கப்பட்டு {mb} MB இடம் காலியானது சார்."
+    en: "Removed {count} duplicate files and freed about {mb} MB, Sir."

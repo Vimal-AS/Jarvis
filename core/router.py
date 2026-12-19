@@ -209,6 +209,7 @@ class Router:
                 "speaker": self.speaker,
                 "listener": self.listener,
                 "monitor": self.monitor,
+                "router": self,
                 "skills": self.skills,
                 "set_pending_action": lambda cb, skill_name=skill.name: _set_pending(cb, skill_name),
                 "lang": reply_lang,

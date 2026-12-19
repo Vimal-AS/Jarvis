@@ -73,6 +73,8 @@ def load_config(config_path: Path | None = None) -> dict[str, Any]:
         "gemini_api_key": "GEMINI_API_KEY",
         "gmail_address": "JARVIS_GMAIL_ADDRESS",
         "gmail_app_password": "JARVIS_GMAIL_APP_PASSWORD",
+        "telegram_bot_token": "TELEGRAM_BOT_TOKEN",
+        "telegram_allowed_user_id": "TELEGRAM_ALLOWED_USER_ID",
     }
     for cfg_key, env_key in env_map.items():
         env_val = os.getenv(env_key, "").strip()

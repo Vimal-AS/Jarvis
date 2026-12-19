@@ -70,6 +70,12 @@ def run_loop(
     tray = None
     if router.monitor is not None and not once:
         router.monitor.start()
+        try:
+            from skills.clipboard_history import start_clipboard_watcher
+
+            start_clipboard_watcher(cfg)
+        except Exception:
+            pass
 
     if with_gui:
         import time

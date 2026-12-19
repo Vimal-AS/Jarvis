@@ -269,3 +269,101 @@ def test_new_seven_features(tmp_path: Path) -> None:
         yt_sum = router.route("summarize youtube video https://youtu.be/dQw4w9WgXcQ")
         assert yt_sum.skill_name == "youtube_summary"
         assert "Tamil NLP" in yt_sum.reply
+
+
+def test_new_eight_features(tmp_path: Path) -> None:
+    from datetime import datetime
+    from skills.clipboard_history import record_clipboard_item
+    from skills.duplicate_finder import find_duplicates
+    from skills.personal_dates import get_todays_alerts
+
+    cfg, responses, _ = _build_ctx(tmp_path=tmp_path)
+    db_path = Path(cfg["database"]["path"])
+    skills = load_skills()
+    router = Router(skills=skills, cfg=cfg, responses=responses)
+
+    # 1. Screen-Click & Visual Agent
+    fake_det = [([(100, 200), (180, 200), (180, 240), (100, 240)], "Save", 0.99)]
+    mock_reader = MagicMock()
+    mock_reader.readtext.return_value = fake_det
+    with patch("skills.screen_agent._get_reader", return_value=mock_reader), patch(
+        "skills.screen_agent.ImageGrab.grab", return_value=MagicMock()
+    ), patch("skills.screen_agent.pyautogui.click") as mock_click:
+        sc_res = router.route("click Save")
+        assert sc_res.skill_name == "screen_agent"
+        mock_click.assert_called_once_with(140, 220)
+
+    # 2. Telegram remote control (unconfigured prompt + mocked start/stop)
+    tg_unconf = router.route("start telegram bot")
+    assert tg_unconf.skill_name == "telegram_remote"
+    assert "TELEGRAM_BOT_TOKEN" in tg_unconf.reply
+    cfg["api_keys"]["telegram_bot_token"] = "dummy-token"
+    with patch("skills.telegram_remote.TelegramBotBridge.start") as mock_tg_start:
+        tg_start = router.route("start telegram bot")
+        assert "started" in tg_start.reply.lower()
+        mock_tg_start.assert_called_once()
+    tg_stop = router.route("stop telegram bot")
+    assert "stopped" in tg_stop.reply.lower()
+
+    # 3. Clipboard history
+    assert record_clipboard_item(db_path, "https://example.com/snippet1") is True
+    assert record_clipboard_item(db_path, "https://example.com/snippet1") is False
+    assert record_clipboard_item(db_path, "second copied item") is True
+    with patch("skills.clipboard_history.start_clipboard_watcher"), patch(
+        "skills.clipboard_history.pyperclip.paste", return_value=""
+    ), patch("skills.clipboard_history.pyperclip.copy") as mock_copy:
+        ch_list = router.route("clipboard history")
+        assert ch_list.skill_name == "clipboard_history"
+        assert "second copied item" in ch_list.reply
+        ch_rest = router.route("paste clipboard 2")
+        mock_copy.assert_called_with("https://example.com/snippet1")
+        assert "restored" in ch_rest.reply.lower()
+
+    # 4. Pomodoro focus timer
+    pomo_start = router.route("focus mode 25")
+    assert pomo_start.skill_name == "pomodoro"
+    assert "25" in pomo_start.reply
+    pomo_stat = router.route("pomodoro status")
+    assert "focus" in pomo_stat.reply.lower()
+    pomo_stop = router.route("stop focus mode")
+    assert "stopped" in pomo_stop.reply.lower()
+
+    # 5. Expense & budget tracker
+    ex_ta = router.route("இன்று டீக்கு 30 ரூபாய் செலவு")
+    assert ex_ta.skill_name == "expense_tracker"
+    assert "முப்பது" in ex_ta.reply
+    ex_en = router.route("spent 120 on lunch")
+    assert "120" in ex_en.reply
+    ex_sum = router.route("monthly expenses")
+    assert "150" in ex_sum.reply
+
+    # 6. Meeting recorder (mocked audio capture)
+    with patch("skills.meeting_notes._RECORDER.start") as mock_rec_start:
+        mt_start = router.route("record meeting")
+        assert mt_start.skill_name == "meeting_notes"
+        mock_rec_start.assert_called_once()
+
+    # 7. Personal dates / birthdays
+    today_mmdd = datetime.now().strftime("%m-%d")
+    bd_res = router.route(f"add birthday Ravi {today_mmdd}")
+    assert bd_res.skill_name == "personal_dates"
+    assert "Ravi" in bd_res.reply
+    alerts = get_todays_alerts(db_path, lang="ta")
+    assert len(alerts) == 1 and "Ravi" in alerts[0]
+
+    # 8. Duplicate file finder + confirmed deletion
+    d_root = tmp_path / "dl"
+    d_root.mkdir()
+    (d_root / "orig.txt").write_text("identical content 12345", encoding="utf-8")
+    (d_root / "copy.txt").write_text("identical content 12345", encoding="utf-8")
+    dups = find_duplicates([d_root])
+    assert len(dups) == 1
+    with patch("skills.duplicate_finder._target_roots", return_value=[d_root]):
+        df_find = router.route("find duplicate files")
+        assert df_find.skill_name == "duplicate_finder"
+        assert "1" in df_find.reply
+        df_confirm = router.route("clean duplicate files")
+        assert "yes" in df_confirm.reply.lower()
+        df_cancel = router.route("no")
+        assert df_cancel.control_action == "cancelled"
+        assert (d_root / "copy.txt").exists()

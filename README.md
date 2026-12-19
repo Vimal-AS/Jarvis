@@ -147,6 +147,14 @@ All core skills (weather, news, Wikipedia, DuckDuckGo, calculator, currency, tra
 | **Proactive Monitor** | கணினி ஆரோக்கியம் / எச்சரிக்கை இயக்கு / நிறுத்து | system health check | system health / enable monitor / disable monitor |
 | **Offline Tamil Voice** | ஆஃப்லைன் தமிழ் குரல் | offline tamil voice | check offline voice / setup offline voice |
 | **Personal Agent Ops** | போல்டர் உருவாக்கு / கோப்பு உருவாக்கு / டவுன்லோட்ஸ் ஒழுங்குபடுத்து / கட்டளையை இயக்கு | folder create pannu / open pannu | create folder / create file / organize downloads / open `<app/folder>` / close `<app/folder>` |
+| **Screen-Click & Error Fix** | பட்டனை கிளிக் செய் `<text>` / பிழையை விளக்கு | click pannu `<text>` | click `<button>` / explain screen error |
+| **Telegram Remote** | டெலிகிராம் தொடங்கு / நிறுத்து | telegram start pannu | start telegram bot / stop telegram bot / telegram status |
+| **Clipboard History** | கிளிப்போர்டு வரலாறு / தேடு | clipboard history kaattu | clipboard history / search clipboard / paste clipboard `<N>` |
+| **Focus / Pomodoro** | focus mode போடு / நிறுத்து | focus mode podu | focus mode `25` / pomodoro status / stop focus mode |
+| **Expense Tracker** | இன்று டீக்கு 30 ரூபாய் செலவு / இந்த மாத செலவு | selavu evlo / month selavu | spent 250 on lunch / monthly expenses / today's expenses |
+| **Meeting Recorder** | மீட்டிங் ரெக்கார்ட் செய் / ரெக்கார்டிங் நிறுத்து | meeting record pannu | record meeting / stop recording |
+| **Birthdays & Auto-Briefing** | பிறந்தநாள் சேர் ரவி 05-14 / தானியங்கி காலை வணக்கம் 08:00 | birthday add pannu | add birthday Ravi 05-14 / list birthdays / schedule briefing 08:00 |
+| **Duplicate Finder** | duplicate files கண்டுபிடி / நகல் கோப்புகளை அழி | duplicate files kandupidi | find duplicate files / clean duplicate files |
 
 ---
 

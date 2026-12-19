@@ -52,8 +52,7 @@ class ProactiveMonitor:
 
     def _can_alert(self, key: str, cooldown: float = 600.0) -> bool:
         now = time.monotonic()
-        last = self._last_alerts.get(key, 0.0)
-        if now - last >= cooldown:
+        if key not in self._last_alerts or now - self._last_alerts[key] >= cooldown:
             self._last_alerts[key] = now
             return True
         return False
