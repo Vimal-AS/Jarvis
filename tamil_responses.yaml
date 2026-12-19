@@ -904,3 +904,47 @@ contacts:
   missing_value:
     ta: "தொலைபேசி எண் அல்லது மின்னஞ்சல் முகவரியைச் சொல்லுங்கள் சார்."
     en: "Please include a phone number or email address, Sir."
+
+coding:
+  ollama_needed:
+    ta: "இந்தக் கோடிங் உதவிக்கு உள்ளூர் Ollama சேவையைத் தொடங்கவும் சார்."
+    en: "Please start the local Ollama service for this coding task, Sir."
+  code_copied:
+    ta: "கோட் உருவாக்கப்பட்டு கிளிப்போர்டில் நகலெடுக்கப்பட்டது சார்."
+    en: "Code generated and copied to your clipboard, Sir."
+  debug_done:
+    ta: "பிழை ஆய்வு முடிந்து திருத்தப்பட்ட கோட் கிளிப்போர்டில் நகலெடுக்கப்பட்டது சார்: {summary}"
+    en: "Debug analysis complete and fix copied to clipboard, Sir: {summary}"
+  regex_ready:
+    ta: "ரெஜெக்ஸ் தயாராகி கிளிப்போர்டில் நகலெடுக்கப்பட்டது சார்: {pattern}"
+    en: "Regex copied to clipboard, Sir: {pattern}"
+  git_clean:
+    ta: "கிட் களஞ்சியம் சுத்தமாக உள்ளது சார், மாற்றங்கள் எதுவும் இல்லை."
+    en: "The Git working tree is clean, Sir."
+  git_status:
+    ta: "கிட் நிலை சார்: {status}"
+    en: "Git status, Sir: {status}"
+  git_diff:
+    ta: "கிட் மாற்றங்கள் சார்: {diff}"
+    en: "Git diff summary, Sir: {diff}"
+  commit_suggested:
+    ta: "பரிந்துரைக்கப்பட்ட commit message கிளிப்போர்டில் உள்ளது சார்: {message}"
+    en: "Suggested commit message copied to clipboard, Sir: {message}"
+  test_result:
+    ta: "டெஸ்ட் முடிவு சார்: {summary}"
+    en: "Test result, Sir: {summary}"
+  missing_script:
+    ta: "இயக்க வேண்டிய Python ஸ்கிரிப்ட் பெயரைச் சொல்லுங்கள் சார்."
+    en: "Please specify the Python script to run, Sir."
+  confirm_script:
+    ta: "'{script}' ஸ்கிரிப்டை இயக்கலாமா சார்? 'ஆம்' அல்லது 'வேண்டாம்' என்று சொல்லுங்கள்."
+    en: "Shall I run the script '{script}', Sir? Say 'yes' or 'no'."
+  script_done:
+    ta: "ஸ்கிரிப்ட் முடிந்தது சார். வெளியீடு: {output}"
+    en: "Script finished, Sir. Output: {output}"
+  missing_project_name:
+    ta: "புதிய Python ப்ராஜெக்ட்டின் பெயரைச் சொல்லுங்கள் சார்."
+    en: "Please tell me the name for the new Python project, Sir."
+  project_created:
+    ta: "'{name}' Python ப்ராஜெக்ட் {path} இடத்தில் உருவாக்கப்பட்டது சார்."
+    en: "Created Python project '{name}' at {path}, Sir."

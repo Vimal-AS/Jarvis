@@ -401,3 +401,41 @@ def test_contacts_and_name_based_whatsapp_email(tmp_path: Path) -> None:
     assert em_res.skill_name == "email"
     assert "ravi@example.com" in em_res.reply
     assert router.route("no").control_action == "cancelled"
+
+
+def test_coding_assistant_skill(tmp_path: Path) -> None:
+    cfg, responses, _ = _build_ctx(tmp_path=tmp_path)
+    skills = load_skills()
+    mock_brain = MagicMock()
+    mock_brain.respond.return_value = (
+        "Fixed missing colon.\n```python\ndef hi():\n    return 1\n```",
+        None,
+    )
+    router = Router(skills=skills, cfg=cfg, responses=responses, brain=mock_brain)
+
+    # 1. Regex instant pattern
+    with patch("skills.coding_assistant.pyperclip.copy") as mock_copy:
+        rx_res = router.route("regex for email")
+        assert rx_res.skill_name == "coding_assistant"
+        assert "@" in rx_res.reply
+        mock_copy.assert_called_once()
+
+    # 2. Debug code from clipboard
+    with patch("skills.coding_assistant.pyperclip.paste", return_value="def hi()\n return 1"), patch(
+        "skills.coding_assistant.pyperclip.copy"
+    ) as mock_copy:
+        dbg_res = router.route("debug code")
+        assert dbg_res.skill_name == "coding_assistant"
+        mock_copy.assert_called_with("def hi():\n    return 1")
+
+    # 3. Project scaffolder
+    with patch("skills.coding_assistant._scaffold_python_project", return_value=tmp_path / "MyApp"):
+        sc_res = router.route("create python project MyApp")
+        assert sc_res.skill_name == "coding_assistant"
+        assert "MyApp" in sc_res.reply
+
+    # 4. Run script confirmation gate
+    run_res = router.route("run script demo.py")
+    assert run_res.skill_name == "coding_assistant"
+    assert "demo.py" in run_res.reply
+    assert router.route("no").control_action == "cancelled"
