@@ -10,8 +10,6 @@ import subprocess
 import sys
 from typing import Any
 
-import pyautogui
-
 from core.config import NOTES_DIR
 from core.lang_utils import get_response, number_to_tamil
 from skills import SkillSpec
@@ -82,23 +80,33 @@ def handle(query: str, context: dict[str, Any]) -> str:
     try:
         # 1. Voice UI navigation
         if any(w in lowered for w in ("scroll down", "கீழே ஸ்க்ரோல்", "keela scroll")):
+            import pyautogui
+
             pyautogui.scroll(-500)
             return get_response(responses, "agent.scrolled", lang)
 
         if any(w in lowered for w in ("scroll up", "மேலே ஸ்க்ரோல்", "mela scroll")):
+            import pyautogui
+
             pyautogui.scroll(500)
             return get_response(responses, "agent.scrolled", lang)
 
         if any(w in lowered for w in ("switch window", "next window", "அடுத்த விண்டோ")):
+            import pyautogui
+
             pyautogui.hotkey("alt", "tab")
             return get_response(responses, "agent.window_switched", lang)
 
         if any(w in lowered for w in ("minimize window", "minimize", "சிறிதாக்கு")):
             if sys.platform == "win32":
+                import pyautogui
+
                 pyautogui.hotkey("win", "down")
             return get_response(responses, "agent.minimized", lang)
 
         if any(w in lowered for w in ("press enter", "hit enter", "என்டர் அழுத்து")):
+            import pyautogui
+
             pyautogui.press("enter")
             return get_response(responses, "agent.enter_pressed", lang)
 

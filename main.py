@@ -98,7 +98,7 @@ def run_loop(
             )
             tray.start_background()
         if open_browser and cfg.get("gui", {}).get("open_browser", True):
-            time.sleep(0.5)
+            time.sleep(0.15)
             if app_window:
                 from gui.app_window import open_app_window
 
@@ -118,7 +118,11 @@ def run_loop(
     print(f"[JARVIS] {greeting}")
     if hud_server is not None:
         hud_server.add_transcript("jarvis", greeting, lang=router.active_lang)
-    speaker.speak(greeting, lang=router.active_lang)
+    threading.Thread(
+        target=speaker.speak,
+        args=(greeting, router.active_lang),
+        daemon=True,
+    ).start()
 
     try:
         while not stop_event.is_set():

@@ -12,7 +12,6 @@ import threading
 import time
 from typing import Any, Callable
 
-import edge_tts
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 import pygame
 
@@ -168,6 +167,8 @@ class Speaker:
 
     def _speak_edge_tts(self, text: str, voice: str, block: bool = True) -> bool:
         """Synthesize speech with edge-tts and play via pygame.mixer."""
+        import edge_tts
+
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
             audio_path = Path(tmp.name)
 

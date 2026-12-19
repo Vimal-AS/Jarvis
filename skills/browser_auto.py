@@ -8,7 +8,6 @@ from typing import Any
 import urllib.parse
 import webbrowser
 
-from bs4 import BeautifulSoup
 import requests
 
 from core.lang_utils import get_response
@@ -44,6 +43,8 @@ def _fetch_rendered_text(url: str) -> tuple[str, str]:
         logger.info("Playwright browser fallback to HTTP (%s)", pw_exc)
         resp = requests.get(url, timeout=8, headers={"User-Agent": "Mozilla/5.0"})
         resp.raise_for_status()
+        from bs4 import BeautifulSoup
+
         soup = BeautifulSoup(resp.text, "html.parser")
         title = soup.title.get_text().strip() if soup.title else url
         for tag in soup(["script", "style", "noscript"]):

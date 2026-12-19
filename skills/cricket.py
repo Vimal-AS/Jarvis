@@ -5,7 +5,6 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-import feedparser
 import requests
 
 from core.lang_utils import get_response
@@ -30,6 +29,8 @@ def handle(query: str, context: dict[str, Any]) -> str:
             try:
                 resp = requests.get(url, timeout=6, headers={"User-Agent": "JARVIS/1.0"})
                 resp.raise_for_status()
+                import feedparser
+
                 parsed = feedparser.parse(resp.content)
                 for entry in parsed.entries[:4]:
                     title = str(entry.get("title", "")).strip()

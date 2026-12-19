@@ -10,20 +10,20 @@ import re
 import sqlite3
 from typing import Any, Iterator
 
-from apscheduler.schedulers.background import BackgroundScheduler
-
 from core.config import DATA_DIR
 from core.lang_utils import get_response
 from skills import SkillSpec
 
 logger = logging.getLogger("jarvis.skills.personal_dates")
 
-_SCHEDULER: BackgroundScheduler | None = None
+_SCHEDULER: Any = None
 
 
-def _get_scheduler() -> BackgroundScheduler:
+def _get_scheduler() -> Any:
     global _SCHEDULER
     if _SCHEDULER is None:
+        from apscheduler.schedulers.background import BackgroundScheduler
+
         _SCHEDULER = BackgroundScheduler()
         _SCHEDULER.start()
     return _SCHEDULER
