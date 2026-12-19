@@ -155,6 +155,7 @@ All core skills (weather, news, Wikipedia, DuckDuckGo, calculator, currency, tra
 | **Meeting Recorder** | மீட்டிங் ரெக்கார்ட் செய் / ரெக்கார்டிங் நிறுத்து | meeting record pannu | record meeting / stop recording |
 | **Birthdays & Auto-Briefing** | பிறந்தநாள் சேர் ரவி 05-14 / தானியங்கி காலை வணக்கம் 08:00 | birthday add pannu | add birthday Ravi 05-14 / list birthdays / schedule briefing 08:00 |
 | **Duplicate Finder** | duplicate files கண்டுபிடி / நகல் கோப்புகளை அழி | duplicate files kandupidi | find duplicate files / clean duplicate files |
+| **Contacts & Name Messaging** | தொடர்பு சேமி ரவி +91... / ரவிக்கு வணக்கம் வாட்ஸ்அப் அனுப்பு | contact save pannu Ravi +91... / Ravi ku vanakkam nu whatsapp anuppu | save contact Ravi +91... / send whatsapp to Ravi saying hello / list contacts |
 
 ---
 

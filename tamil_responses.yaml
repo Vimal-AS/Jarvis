@@ -397,8 +397,8 @@ whatsapp:
     ta: "{phone} எண்ணுக்கு வாட்ஸ்அப் செய்தி அனுப்பப்பட்டது சார்."
     en: "WhatsApp message sent to {phone}, Sir."
   missing_phone:
-    ta: "வாட்ஸ்அப் அனுப்ப வேண்டிய தொலைபேசி எண்ணைச் சொல்லுங்கள் சார்."
-    en: "Please include the recipient's phone number, Sir."
+    ta: "தொலைபேசி எண் அல்லது சேமித்த பெயரைச் சொல்லுங்கள் சார். புதிய எண்ணைச் சேமிக்க 'save contact பெயர் +91...' என்று சொல்லவும்."
+    en: "Please include the phone number or a saved contact name, Sir. Say 'save contact Name +91...' to add one."
   missing_message:
     ta: "வாட்ஸ்அப்பில் என்ன செய்தி அனுப்ப வேண்டும் சார்?"
     en: "Please tell me the message text to send, Sir."
@@ -881,3 +881,26 @@ duplicates:
   deleted:
     ta: "{count} நகல் கோப்புகள் நீக்கப்பட்டு {mb} MB இடம் காலியானது சார்."
     en: "Removed {count} duplicate files and freed about {mb} MB, Sir."
+
+contacts:
+  saved:
+    ta: "{name} ({detail}) தொடர்புகளில் சேமிக்கப்பட்டது சார்."
+    en: "Saved contact {name} ({detail}), Sir."
+  list:
+    ta: "சேமிக்கப்பட்ட தொடர்புகள் சார்: {items}"
+    en: "Saved contacts, Sir: {items}"
+  empty:
+    ta: "தொடர்புகள் பட்டியல் காலியாக உள்ளது சார்."
+    en: "Your contacts book is empty, Sir."
+  deleted:
+    ta: "{name} தொடர்பு நீக்கப்பட்டது சார்."
+    en: "Deleted contact {name}, Sir."
+  not_found:
+    ta: "'{name}' என்ற பெயர் தொடர்புகளில் கிடைக்கவில்லை சார்."
+    en: "Contact '{name}' was not found, Sir."
+  missing_name:
+    ta: "தொடர்பின் பெயரைச் சொல்லுங்கள் சார்."
+    en: "Please provide the contact's name, Sir."
+  missing_value:
+    ta: "தொலைபேசி எண் அல்லது மின்னஞ்சல் முகவரியைச் சொல்லுங்கள் சார்."
+    en: "Please include a phone number or email address, Sir."

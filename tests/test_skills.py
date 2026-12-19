@@ -367,3 +367,37 @@ def test_new_eight_features(tmp_path: Path) -> None:
         df_cancel = router.route("no")
         assert df_cancel.control_action == "cancelled"
         assert (d_root / "copy.txt").exists()
+
+
+def test_contacts_and_name_based_whatsapp_email(tmp_path: Path) -> None:
+    cfg, responses, _ = _build_ctx(tmp_path=tmp_path)
+    skills = load_skills()
+    router = Router(skills=skills, cfg=cfg, responses=responses)
+
+    # Save contact phone & email
+    c_phone = router.route("save contact Ravi +919876543210")
+    assert c_phone.skill_name == "contacts"
+    assert "Ravi" in c_phone.reply
+    c_email = router.route("save contact Ravi ravi@example.com")
+    assert "ravi@example.com" in c_email.reply
+
+    # Send WhatsApp by name (English & Tanglish) — must ask confirmation with phone & message
+    wa_en = router.route("send whatsapp to Ravi saying I will reach at 5")
+    assert wa_en.skill_name == "whatsapp"
+    assert "+919876543210" in wa_en.reply
+    assert "I will reach at 5" in wa_en.reply
+    assert router.route("no").control_action == "cancelled"
+
+    wa_tg = router.route("Ravi ku vanakkam nu whatsapp anuppu")
+    assert wa_tg.skill_name == "whatsapp"
+    assert "+919876543210" in wa_tg.reply
+    assert "vanakkam" in wa_tg.reply.lower()
+    assert router.route("வேண்டாம்").control_action == "cancelled"
+
+    # Send Email by name — resolves ravi@example.com
+    cfg["api_keys"]["gmail_address"] = "me@gmail.com"
+    cfg["api_keys"]["gmail_app_password"] = "abcd efgh ijkl mnop"
+    em_res = router.route("send email to Ravi saying Meeting at 6")
+    assert em_res.skill_name == "email"
+    assert "ravi@example.com" in em_res.reply
+    assert router.route("no").control_action == "cancelled"
