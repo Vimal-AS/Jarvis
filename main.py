@@ -56,6 +56,7 @@ def run_loop(
     once: bool = False,
     with_gui: bool = False,
     open_browser: bool = True,
+    app_window: bool = False,
     port_override: int | None = None,
 ) -> int:
     """Run the JARVIS core interaction loop (with optional HUD GUI and system tray)."""
@@ -98,7 +99,12 @@ def run_loop(
             tray.start_background()
         if open_browser and cfg.get("gui", {}).get("open_browser", True):
             time.sleep(0.5)
-            webbrowser.open(hud_url)
+            if app_window:
+                from gui.app_window import open_app_window
+
+                open_app_window(hud_url)
+            else:
+                webbrowser.open(hud_url)
         print(f"[HUD] Iron Man HUD running at {hud_url}")
 
     assistant_name = cfg.get("assistant", {}).get("name", "JARVIS")
@@ -211,6 +217,16 @@ def parse_args() -> argparse.Namespace:
         help="Launch Iron Man HUD web UI and system tray icon.",
     )
     parser.add_argument(
+        "--app-window",
+        action="store_true",
+        help="Open HUD as a standalone desktop app window (Edge/Chrome --app mode).",
+    )
+    parser.add_argument(
+        "--create-shortcut",
+        action="store_true",
+        help="Create a JARVIS desktop shortcut with Arc Reactor icon.",
+    )
+    parser.add_argument(
         "--no-browser",
         action="store_true",
         help="Do not open browser automatically when starting --gui.",
@@ -249,6 +265,13 @@ def main() -> int:
         print(msg)
         return 0 if ok else 1
 
+    if args.create_shortcut:
+        from gui.create_shortcut import create_desktop_shortcut
+
+        ok, msg = create_desktop_shortcut()
+        print(msg)
+        return 0 if ok else 1
+
     cfg = load_config()
     mode = args.mode or cfg.get("wake_word", {}).get("mode", "wake")
     return run_loop(
@@ -257,6 +280,7 @@ def main() -> int:
         once=args.once,
         with_gui=args.gui,
         open_browser=not args.no_browser,
+        app_window=args.app_window,
         port_override=args.port,
     )
 

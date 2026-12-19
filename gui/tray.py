@@ -16,15 +16,19 @@ logger = logging.getLogger("jarvis.tray")
 
 
 def create_reactor_icon(size: int = 64) -> Image.Image:
-    """Render a glowing cyan Arc Reactor icon in memory."""
+    """Render a glowing cyan Arc Reactor icon scaled cleanly to any size."""
     img = Image.new("RGBA", (size, size), (3, 8, 18, 255))
     draw = ImageDraw.Draw(img)
 
-    pad = 4
-    draw.ellipse((pad, pad, size - pad, size - pad), outline=(0, 229, 255, 255), width=4)
-    pad2 = 13
-    draw.ellipse((pad2, pad2, size - pad2, size - pad2), outline=(0, 140, 255, 255), width=3)
-    pad3 = 22
+    pad = max(2, int(size * 0.06))
+    w1 = max(2, int(size * 0.07))
+    draw.ellipse((pad, pad, size - pad, size - pad), outline=(0, 229, 255, 255), width=w1)
+
+    pad2 = max(4, int(size * 0.20))
+    w2 = max(1, int(size * 0.05))
+    draw.ellipse((pad2, pad2, size - pad2, size - pad2), outline=(0, 140, 255, 255), width=w2)
+
+    pad3 = max(6, int(size * 0.34))
     draw.ellipse((pad3, pad3, size - pad3, size - pad3), fill=(0, 229, 255, 255))
     return img
 
@@ -50,7 +54,9 @@ class JarvisTray:
         self._icon: pystray.Icon | None = None
 
     def _open_hud(self, icon: Any = None, item: Any = None) -> None:
-        webbrowser.open(self.hud_url)
+        from gui.app_window import open_app_window
+
+        open_app_window(self.hud_url)
 
     def _toggle_mute(self, icon: Any = None, item: Any = None) -> None:
         self.listener.set_muted(not self.listener.is_muted)
