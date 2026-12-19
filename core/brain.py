@@ -161,7 +161,11 @@ class Brain:
             "model": self.model,
             "messages": messages,
             "stream": False,
-            "options": {"temperature": self.temperature},
+            "keep_alive": "30m",
+            "options": {
+                "temperature": self.temperature,
+                "num_predict": 120,
+            },
         }
         if tools and self._tools_supported:
             payload["tools"] = tools
@@ -169,7 +173,7 @@ class Brain:
         resp = requests.post(
             f"{self.ollama_url}/api/chat",
             json=payload,
-            timeout=45,
+            timeout=90,
         )
         if resp.status_code == 400 and "tools" in payload:
             logger.info("Model %s rejected native tools; switching to text-tool fallback.", self.model)
@@ -178,7 +182,7 @@ class Brain:
             resp = requests.post(
                 f"{self.ollama_url}/api/chat",
                 json=payload,
-                timeout=45,
+                timeout=90,
             )
         resp.raise_for_status()
         return resp.json()
@@ -307,6 +311,13 @@ class Brain:
 
                 reply = content
                 break
+        except requests.Timeout as timeout_exc:
+            logger.warning("Ollama timed out (%s)", timeout_exc)
+            reply = (
+                f"மன்னிக்கவும் சார், ஓலாமா ({self.model}) பதில் சொல்ல அதிக நேரம் எடுக்கிறது. மீண்டும் முயற்சிக்கவும்."
+                if lang == "ta"
+                else f"Sorry Sir, Ollama ({self.model}) took too long to respond. Please try again."
+            )
         except Exception as ollama_exc:
             logger.warning("Ollama unavailable (%s)", ollama_exc)
             if self.gemini_api_key:
